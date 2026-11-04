@@ -60,7 +60,7 @@ router.post("/", async function (req, res) {
       nome,
       descricao,
       preco_venda,
-      quantidade_historico,
+      quantidade_estoque,
     } = req.body;
 
     if (
@@ -71,9 +71,9 @@ router.post("/", async function (req, res) {
       preco_venda === undefined ||
       preco_venda === null ||
       preco_venda === "" ||
-      quantidade_historico === undefined ||
-      quantidade_historico === null ||
-      quantidade_historico === ""
+      quantidade_estoque === undefined ||
+      quantidade_estoque === null ||
+      quantidade_estoque === ""
     ) {
       return res.status(400).json({
         error: "Preencha todos os campos obrigatórios.",
@@ -100,7 +100,7 @@ router.post("/", async function (req, res) {
         nome: nome.trim(),
         descricao: descricao.trim(),
         preco_venda: preco,
-        quantidade_historico: quantidade,
+        quantidade_estoque: quantidade,
       },
     });
 
@@ -133,7 +133,7 @@ router.put("/:id_produto", async function (req, res) {
       nome,
       descricao,
       preco_venda,
-      quantidade_historico,
+      quantidade_estoque,
     } = req.body;
 
     const data = {};
@@ -179,17 +179,17 @@ router.put("/:id_produto", async function (req, res) {
       data.preco_venda = preco;
     }
 
-    if (quantidade_historico !== undefined) {
+    if (quantidade_estoque !== undefined) {
       if (
-        quantidade_historico === "" ||
-        quantidade_historico === null
+        quantidade_estoque === "" ||
+        quantidade_estoque === null
       ) {
         return res.status(400).json({
           error: "Informe uma quantidade válida.",
         });
       }
 
-      const quantidade = Number(quantidade_historico);
+      const quantidade = Number(quantidade_estoque);
 
       if (!Number.isInteger(quantidade) || quantidade < 0) {
         return res.status(400).json({
@@ -197,7 +197,7 @@ router.put("/:id_produto", async function (req, res) {
         });
       }
 
-      data.quantidade_historico = quantidade;
+      data.quantidade_estoque = quantidade;
     }
 
     if (Object.keys(data).length === 0) {

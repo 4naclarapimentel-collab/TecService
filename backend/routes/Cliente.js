@@ -20,10 +20,10 @@ router.get("/", async function (req, res) {
 // GET /Clientes/:cpf
 router.get("/:cpf", async function (req, res) {
   try {
-    const { cpf } = req.params;
+    const { cpf_cnpj } = req.params;
 
     const cliente = await prisma.cliente.findUnique({
-      where: { cpf }
+      where: { cpf_cnpj }
     });
 
     if (!cliente) {
@@ -41,9 +41,9 @@ router.get("/:cpf", async function (req, res) {
 // POST /Clientes
 router.post("/", async function (req, res) {
   try {
-    const { cpf, nomeCliente, emailCliente, senhaCliente } = req.body;
+    const { cpf_cnpj, nomeCliente, emailCliente, senhaCliente } = req.body;
 
-    if (!cpf || !nomeCliente || !emailCliente || !senhaCliente) {
+    if (!cpf_cnpj || !nomeCliente || !emailCliente || !senhaCliente) {
       return res.status(400).json({
         error: "acesso negado fofa."
       });
@@ -51,7 +51,7 @@ router.post("/", async function (req, res) {
 
     const cliente = await prisma.cliente.create({
       data: {
-        cpf,
+        cpf_cnpj,
         nomeCliente,
         emailCliente,
         senhaCliente
@@ -81,7 +81,7 @@ router.put("/:cpf", async function (req, res) {
     const { nomeCliente, emailCliente, senhaCliente } = req.body;
 
     const clienteAtualizado = await prisma.cliente.update({
-      where: { cpf },
+      where: { cpf_cnpj },
       data: {
         nomeCliente,
         emailCliente,
@@ -103,12 +103,12 @@ router.put("/:cpf", async function (req, res) {
 
 // EXCLUIR UM CLIENTE
 // DELETE /Clientes/:cpf
-router.delete("/:cpf", async function (req, res) {
+router.delete("/:cpf_cnpj", async function (req, res) {
   try {
-    const { cpf } = req.params;
+    const { cpf_cnpj } = req.params;
 
     await prisma.cliente.delete({
-      where: { cpf }
+      where: { cpf_cnpj }
     });
 
     res.status(200).json({ message: "Cliente deletado com sucesso" });

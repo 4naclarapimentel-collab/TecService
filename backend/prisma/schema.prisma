@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
 // ---------- ENUMS ----------
@@ -59,21 +60,21 @@ model Usuario {
 // ---------- CLIENTES ----------
 
 model Cliente {
-  id_cliente Int         @id @default(autoincrement())
-  tipo       TipoCliente @default(PESSOA_FISICA)
-  nome       String      @db.VarChar(100)
-  documento  String      @unique @db.VarChar(18) // CPF ou CNPJ
-  telefone   String      @db.VarChar(20)
-  email      String      @unique @db.VarChar(100)
-  endereco   String      @db.VarChar(150)
+  id_cliente Int          @id @default(autoincrement())
+  tipo       TipoCliente  @default(PESSOA_FISICA)
+  nome       String       @db.VarChar(100)
+  documento  String       @unique @db.VarChar(18) // CPF ou CNPJ
+  telefone   String       @db.VarChar(20)
+  email      String       @unique @db.VarChar(100)
+  endereco   String       @db.VarChar(150)
 
   // login do cliente (opcional: só existe se o cliente tiver acesso ao sistema)
-  id_usuario Int?     @unique
-  usuario    Usuario? @relation(fields: [id_usuario], references: [id_usuario])
+  id_usuario Int?         @unique
+  usuario    Usuario?     @relation(fields: [id_usuario], references: [id_usuario])
 
-  vendas   Venda[]
-  boletos  Boleto[]
-  servicos Servico[]
+  vendas     Venda[]
+  boletos    Boleto[]
+  servicos   Servico[]
 }
 
 // ---------- SERVIÇOS ----------
