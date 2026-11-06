@@ -67,6 +67,19 @@ export function Login() {
         </div>
 
         <button type="submit" className="btn-login">Entrar</button>
+
+        {/* Redireciona para o CadastroCliente */}
+        <div style={{ marginTop: '15px', textAlign: 'center' }}>
+          <p style={{ fontSize: '14px', color: '#555' }}>
+            Primeiro acesso?{' '}
+            <span 
+              onClick={() => navigate('/CadastroCliente')} 
+              style={{ color: '#007bff', cursor: 'pointer', fontWeight: 'bold', textDecoration: 'underline' }}
+            >
+              Cadastre-se aqui
+            </span>
+          </p>
+        </div>
       </form>
     </div>
   );

@@ -1,14 +1,17 @@
 import { Router } from 'express';
 import { AuthController } from './controllers/AuthController';
-import { authMiddleware } from './middlewares/authMiddleware';
+import { UsuarioController } from './controllers/UsuarioController';
 
 const routes = Router();
 const authController = new AuthController();
+const usuarioController = new UsuarioController();
 
-// Rota Pública
+// Rotas de Autenticação / Login
 routes.post('/login', authController.login);
+routes.post('/reset-password', authController.resetPassword);
 
-// Rota Protegida (Exige token JWT)
-routes.get('/me', authMiddleware, authController.me);
+// Rotas de Usuário
+routes.post('/usuarios', usuarioController.criar);
+routes.get('/usuarios', usuarioController.listar);
 
 export { routes };
