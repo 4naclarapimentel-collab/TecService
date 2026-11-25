@@ -9,7 +9,7 @@ function CadastroCliente() {
     telefone: "",
     email: "",
     endereco: "",
-  
+    senha: "",
   });
 
   const [mensagem, setMensagem] = useState("");
@@ -18,11 +18,16 @@ function CadastroCliente() {
 
   function handleChange(event) {
     const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
+
     setCarregando(true);
     setMensagem("");
     setErro("");
@@ -35,8 +40,6 @@ function CadastroCliente() {
         },
         body: JSON.stringify(form),
       });
-
-      console.log("Resposta do servidor:", response);
 
       const data = await response.json();
 
@@ -53,119 +56,142 @@ function CadastroCliente() {
         telefone: "",
         email: "",
         endereco: "",
-        
+        senha: "",
       });
     } catch (error) {
-      setErro(error.message);
+      setErro(error.message || "Não foi possível conectar ao servidor.");
     } finally {
       setCarregando(false);
     }
   }
 
   return (
-    <div className="cadastro-page">
-      <div className="cadastro-card">
-        <h1>Cadastrar cliente</h1>
-        <p>
-          Preencha os dados para cadastrar um novo cliente no sistema.
-        </p>
+    <main className="cadastro-page">
+      <section className="cadastro-card">
 
-        <form onSubmit={handleSubmit} className="cadastro-form">
-          <label>
-            Tipo
-            <input
-              type="text"
-              name="tipo"
-              value={form.tipo}
-              onChange={handleChange}
-              placeholder="Digite o tipo"
-              required
-            />
-          </label>
+        {/* Painel da identidade visual */}
+        <div className="cadastro-logo">
+          <img
+            src="/logo-tecservice.png"
+            alt="TecService - Sistemas e Soluções"
+          />
+        </div>
 
-          
-          <label>
-            Nome
-            <input
-              type="text"
-              name="nome"
-              value={form.nome}
-              onChange={handleChange}
-              placeholder="Digite o nome"
-              required
-            />
-          </label>
+        {/* Formulário */}
+        <div className="cadastro-content">
+          <header className="cadastro-header">
+            <h1>Cadastrar cliente</h1>
+            <p>
+              Preencha os dados para cadastrar um novo cliente
+              no sistema.
+            </p>
+          </header>
 
-          <label>
-            CPF
-            <input
-              type="text"
-              name="cpf"
-              value={form.cpf}
-              onChange={handleChange}
-              placeholder="Digite o CPF"
-              required
-            />
-          </label>
+          <form onSubmit={handleSubmit} className="cadastro-form">
 
-          <label>
-            Telefone
-            <input
-              type="text"
-              name="telefone"
-              value={form.telefone}
-              onChange={handleChange}
-              placeholder="Digite o telefone"
-              required
-            />
-          </label>
+            <label>
+              Tipo
+              <input
+                type="text"
+                name="tipo"
+                value={form.tipo}
+                onChange={handleChange}
+                placeholder="Digite o tipo"
+                required
+              />
+            </label>
 
-          <label>
-            E-mail
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Digite o e-mail"
-              required
-            />
-          </label>
+            <label>
+              Nome
+              <input
+                type="text"
+                name="nome"
+                value={form.nome}
+                onChange={handleChange}
+                placeholder="Digite o nome"
+                required
+              />
+            </label>
 
-          <label>
-            Endereço
-            <input
-              type="text"
-              name="endereco"
-              value={form.endereco}
-              onChange={handleChange}
-              placeholder="Digite o endereço"
-              required
-            />
-          </label>
+            <label>
+              CPF
+              <input
+                type="text"
+                name="cpf"
+                value={form.cpf}
+                onChange={handleChange}
+                placeholder="Digite o CPF"
+                required
+              />
+            </label>
 
-          <label>
-            Senha
-            <input
-              type="text"
-              name="senha"
-              value={form.senha}
-              onChange={handleChange}
-              placeholder="Digite a senha"
-              required
-            />
-          </label>
+            <label>
+              Telefone
+              <input
+                type="tel"
+                name="telefone"
+                value={form.telefone}
+                onChange={handleChange}
+                placeholder="Digite o telefone"
+                required
+              />
+            </label>
 
-          
-          <button type="submit" disabled={carregando}>
-            {carregando ? "Cadastrando..." : "Cadastrar"}
-          </button>
-        </form>
+            <label>
+              E-mail
+              <input
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="Digite o e-mail"
+                required
+              />
+            </label>
 
-        {mensagem && <p className="sucesso">{mensagem}</p>}
-        {erro && <p className="erro">{erro}</p>}
-      </div>
-    </div>
+            <label>
+              Endereço
+              <input
+                type="text"
+                name="endereco"
+                value={form.endereco}
+                onChange={handleChange}
+                placeholder="Digite o endereço"
+                required
+              />
+            </label>
+
+            <label>
+              Senha
+              <input
+                type="password"
+                name="senha"
+                value={form.senha}
+                onChange={handleChange}
+                placeholder="Digite a senha"
+                required
+              />
+            </label>
+
+            <button type="submit" disabled={carregando}>
+              {carregando ? "Cadastrando..." : "Cadastrar"}
+            </button>
+          </form>
+
+          {mensagem && (
+            <p className="sucesso" role="status">
+              {mensagem}
+            </p>
+          )}
+
+          {erro && (
+            <p className="erro" role="alert">
+              {erro}
+            </p>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
 

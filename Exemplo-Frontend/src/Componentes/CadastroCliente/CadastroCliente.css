@@ -1,95 +1,251 @@
+/* CONFIGURAÇÃO GERAL */
+
+* {
+  box-sizing: border-box;
+}
+
 .cadastro-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f8f1ff 0%, #f2ecff 100%);
-  padding: 32px 16px;
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(circle at top left, #dce9fb 0%, transparent 38%),
+    radial-gradient(circle at bottom right, #d5e4f8 0%, transparent 35%),
+    #edf3fc;
+
+  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* CARTÃO PRINCIPAL */
 
 .cadastro-card {
   width: 100%;
-  max-width: 520px;
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 20px 45px rgba(118, 66, 190, 0.12);
-  padding: 32px 28px;
+  max-width: 1120px;
+  min-height: 720px;
+
+  display: flex;
+
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+
+  box-shadow: 0 18px 45px rgba(12, 42, 86, 0.15);
 }
 
-.cadastro-card h1 {
-  margin: 0 0 8px;
-  color: #4c1686;
+/* PAINEL DA LOGO */
+
+.cadastro-logo {
+  width: 38%;
+  min-height: 720px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px;
+
+  background:
+    linear-gradient(145deg, #173c70 0%, #08244d 55%, #061b3c 100%);
+}
+
+.cadastro-logo img {
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ÁREA DO FORMULÁRIO */
+
+.cadastro-content {
+  width: 62%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 35px 65px;
+}
+
+/* CABEÇALHO */
+
+.cadastro-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.cadastro-header h1 {
+  margin: 0 0 9px;
+
+  color: #102e59;
   font-size: 2rem;
+  font-weight: 700;
 }
 
-.cadastro-card p {
-  margin: 0 0 24px;
-  color: #a77429;
+.cadastro-header p {
+  margin: 0;
+
+  color: #7188aa;
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
+
+/* FORMULÁRIO */
 
 .cadastro-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .cadastro-form label {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
+
+  color: #18365f;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: #3b2354;
 }
 
 .cadastro-form input {
-  border: 1px solid #d7c9ee;
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 1rem;
+  width: 100%;
+  height: 43px;
+
+  padding: 0 16px;
+
+  border: 1px solid #c6d7ee;
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  color: #17365f;
+  font-size: 0.95rem;
+
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  transition: 0.2s ease;
+}
+
+.cadastro-form input::placeholder {
+  color: #8a9fbd;
 }
 
 .cadastro-form input:focus {
-  border-color: #7b52ab;
-  box-shadow: 0 0 0 3px rgba(123, 82, 171, 0.12);
+  border-color: #315d98;
+  box-shadow: 0 0 0 3px rgba(49, 93, 152, 0.10);
 }
 
+/* BOTÃO */
+
 .cadastro-form button {
-  margin-top: 12px;
+  width: 100%;
+  height: 49px;
+
+  margin-top: 5px;
+
   border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #7b52ab 0%, #4b2d68 100%);
-  color: #fff;
-  padding: 14px 18px;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #12396e, #071f46);
+
+  color: #ffffff;
+  font-size: 1rem;
   font-weight: 700;
+
   cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  transition: 0.2s ease;
 }
 
 .cadastro-form button:hover {
+  background: #1d4b85;
   transform: translateY(-1px);
 }
 
 .cadastro-form button:disabled {
   opacity: 0.7;
   cursor: wait;
+  transform: none;
+}
+
+/* MENSAGENS */
+
+.sucesso,
+.erro {
+  margin-top: 16px;
+  padding: 12px 14px;
+
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .sucesso {
-  margin-top: 16px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #eafaf1;
-  color: #196b3d;
-  font-weight: 600;
+  background: #eaf7ef;
+  color: #247044;
 }
 
 .erro {
-  margin-top: 16px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #fdecec;
+  background: #fff0f0;
   color: #b42318;
-  font-weight: 600;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+  .cadastro-card {
+    max-width: 580px;
+    min-height: auto;
+    flex-direction: column;
+  }
+
+  .cadastro-logo {
+    width: 100%;
+    min-height: 170px;
+    padding: 25px;
+  }
+
+  .cadastro-logo img {
+    max-width: 230px;
+    max-height: 120px;
+  }
+
+  .cadastro-content {
+    width: 100%;
+    padding: 35px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cadastro-page {
+    padding: 15px;
+  }
+
+  .cadastro-card {
+    border-radius: 20px;
+  }
+
+  .cadastro-logo {
+    min-height: 140px;
+  }
+
+  .cadastro-logo img {
+    max-width: 190px;
+  }
+
+  .cadastro-content {
+    padding: 28px 20px;
+  }
+
+  .cadastro-header h1 {
+    font-size: 1.65rem;
+  }
+
+  .cadastro-header p {
+    font-size: 0.88rem;
+  }
 }
