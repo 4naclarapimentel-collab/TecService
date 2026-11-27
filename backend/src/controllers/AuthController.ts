@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { prisma } from '../prisma';
+import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 
 export class AuthController {
@@ -7,30 +8,36 @@ export class AuthController {
     try {
       const { email, senha } = req.body;
 
-      console.log('--- TESTE DE LOGIN ---');
-      console.log('1. Email recebido:', email);
-      console.log('2. Senha recebida:', senha);
+      if (!email || !senha) {
+        return res.status(400).json({ error: 'E-mail e senha são obrigatórios.' });
+      }
 
       const usuario = await prisma.usuario.findUnique({
         where: { email },
+        include: {
+          cliente: {
+            select: {
+              id_cliente: true,
+              tipo: true,
+              documento: true,
+            },
+          },
+        },
       });
 
-      console.log('3. Usuário encontrado no banco:', usuario ? usuario.email : 'NENHUM USUÁRIO ENCONTRADO');
-
       if (!usuario) {
-        console.log('--> Falha: E-mail não cadastrado no banco.');
-        return res.status(401).json({ error: 'Credenciais inválidas' });
+        return res.status(401).json({ error: 'Credenciais inválidas.' });
       }
 
-      console.log('4. Senha salva no banco:', usuario.senha);
+      if (!usuario.ativo) {
+        return res.status(403).json({ error: 'Usuário desativado. Entre em contato com o proprietário.' });
+      }
 
-      // Comparação direta em texto puro (sem bcrypt)
-      const senhaValida = senha === usuario.senha;
-      console.log('5. A senha bate com o banco?', senhaValida);
+      // Compara a senha digitada com o hash salvo no banco
+      const senhaValida = await bcrypt.compare(senha, usuario.senha);
 
       if (!senhaValida) {
-        console.log('--> Falha: Senha incorreta.');
-        return res.status(401).json({ error: 'Credenciais inválidas' });
+        return res.status(401).json({ error: 'Credenciais inválidas.' });
       }
 
       const token = jwt.sign(
@@ -39,12 +46,16 @@ export class AuthController {
         { expiresIn: '1d' }
       );
 
-      console.log('--> Sucesso: Login realizado e Token gerado!');
-      return res.json({ usuario, token });
+      // Remove a senha antes de devolver o objeto do usuário
+      const { senha: _, ...usuarioSemSenha } = usuario;
 
+      return res.json({
+        usuario: usuarioSemSenha,
+        token,
+      });
     } catch (error) {
-      console.error('Erro interno no servidor:', error);
-      return res.status(500).json({ error: 'Erro interno no servidor' });
+      console.error('Erro interno no login:', error);
+      return res.status(500).json({ error: 'Erro interno no servidor.' });
     }
   }
 
@@ -56,23 +67,26 @@ export class AuthController {
         return res.status(400).json({ error: 'E-mail e nova senha são obrigatórios.' });
       }
 
-      const usuario = await prisma.usuario.findUnique({ where: { email } });
+      const usuario = await prisma.usuario.findUnique({
+        where: { email },
+      });
 
       if (!usuario) {
         return res.status(404).json({ error: 'Usuário não encontrado.' });
       }
 
-      // Salva a nova senha diretamente em texto puro
+      // Gera o hash da nova senha antes de salvar
+      const hashNovaSenha = await bcrypt.hash(novaSenha, 10);
+
       await prisma.usuario.update({
         where: { email },
-        data: { senha: novaSenha },
+        data: { senha: hashNovaSenha },
       });
 
-      console.log(`--> Senha do usuário ${email} alterada com sucesso!`);
       return res.json({ message: 'Senha alterada com sucesso!' });
     } catch (error) {
       console.error('Erro ao redefinir senha:', error);
-      return res.status(500).json({ error: 'Erro interno ao alterar senha' });
+      return res.status(500).json({ error: 'Erro interno ao alterar senha.' });
     }
   }
 }
