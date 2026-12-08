@@ -42,7 +42,7 @@ export class AuthController {
 
       const token = jwt.sign(
         { id: usuario.id_usuario, perfil: usuario.perfil },
-        process.env.JWT_SECRET || 'secret',
+       process.env.JWT_SECRET!,
         { expiresIn: '1d' }
       );
 

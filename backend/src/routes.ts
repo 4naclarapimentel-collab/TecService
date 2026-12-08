@@ -32,7 +32,12 @@ const despesaController = new DespesaController();
 // ==========================================
 routes.post('/login', (req, res) => authController.login(req, res));
 routes.post('/reset-password', (req, res) => authController.resetPassword(req, res));
-routes.post('/usuarios', (req, res) => usuarioController.criar(req, res));
+routes.post(
+  '/usuarios',
+  authMiddleware,
+  autorizarPerfis('PROPRIETARIO'),
+  (req, res) => usuarioController.criar(req, res)
+);
 
 // ==========================================
 // ROTAS PROTEGIDAS (Exigem token JWT válido)
