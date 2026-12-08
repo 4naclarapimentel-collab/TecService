@@ -11,7 +11,7 @@ const menu = [
   { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
   { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
   { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
 ];
 
 export function Home() {

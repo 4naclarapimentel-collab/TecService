@@ -1,139 +1,267 @@
 
-.cadastro-boletos {
+/* ESTRUTURA DA PÁGINA */
+
+.boletos-dashboard {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 24px;
-  box-sizing: border-box;
-  background-color: #f7f6fb;
-  font-family: 'DM Sans', sans-serif;
+  background: #f7f6fb;
 }
 
-.boleto-card {
+.boletos-main {
+  min-width: 0;
+  background: #f7f6fb;
+}
+
+.boletos-content {
   width: 100%;
-  max-width: 560px;
-  padding: 36px;
+  max-width: 1250px;
   box-sizing: border-box;
-  background-color: #ffffff;
-  border: 1px solid #eeeaf3;
-  border-radius: 18px;
-  box-shadow: 0 8px 28px rgba(48, 16, 82, 0.07);
+  padding: 30px;
+  margin: 0 auto;
 }
 
-.boleto-titulo {
-  margin: 0 0 8px;
-  color: #301052;
-  font-family: 'Inter', sans-serif;
+/* BANNER ROXO */
+
+.boletos-banner {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 38px 36px;
+  margin-bottom: 28px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #301052, #57218c);
+  color: #ffffff;
+}
+
+.boletos-banner-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #dfc48e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.boletos-banner h1 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
   font-size: 27px;
   font-weight: 800;
 }
 
-.boleto-subtitulo {
-  margin: 0 0 26px;
-  color: #898398;
+.boletos-banner p {
+  margin: 0;
+  color: #eee5f8;
   font-size: 14px;
   line-height: 1.6;
+}
+
+/* CARTÃO DO FORMULÁRIO */
+
+.boleto-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  border: 1px solid #eeeaf3;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(48, 16, 82, 0.04);
+}
+
+/* CABEÇALHO DO CARTÃO */
+
+.boleto-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eeeaf3;
+}
+
+.boleto-heading-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eee5f8;
+  color: #4c1686;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.boleto-card-heading h2 {
+  margin: 0 0 5px;
+  color: #301052;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.boleto-card-heading p {
+  margin: 0;
+  color: #898398;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* CAMPOS */
+
+.boleto-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 20px;
 }
 
 .boleto-campo {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin-top: 19px;
+  min-width: 0;
 }
 
 .boleto-campo label {
-  color: #3d3549;
-  font-size: 14px;
-  font-weight: 700;
+  color: #454052;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .boleto-campo input,
 .boleto-campo select {
   width: 100%;
-  min-height: 48px;
+  min-height: 47px;
   padding: 12px 14px;
   box-sizing: border-box;
-  border: 1px solid #e5dfed;
-  border-radius: 9px;
-  background-color: #ffffff;
-  color: #29243a;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  border: 1px solid #e2dee8;
+  border-radius: 10px;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fdfcfe;
+  color: #29243a;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  transition: 0.2s;
 }
 
 .boleto-campo input::placeholder {
-  color: #aaa4b5;
+  color: #aaa5b2;
 }
 
 .boleto-campo input:focus,
 .boleto-campo select:focus {
-  border-color: #4c1686;
-  box-shadow: 0 0 0 3px rgba(76, 22, 134, 0.10);
+  border-color: #7b4aa7;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(76, 22, 134, 0.08);
 }
 
-.boleto-botao {
-  width: 100%;
-  min-height: 49px;
-  margin-top: 28px;
-  padding: 13px 18px;
-  border: none;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #301052, #57218c);
-  color: #ffffff;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
-}
-
-.boleto-botao:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(76, 22, 134, 0.20);
-}
-
-.boleto-botao:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
+/* MENSAGENS */
 
 .boleto-mensagem {
-  margin: 18px 0 0;
-  padding: 12px 14px;
-  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 22px 0 0;
+  border-radius: 9px;
   font-size: 13px;
   line-height: 1.5;
 }
 
 .mensagem-erro {
-  color: #a52b36;
-  background-color: #fff0f0;
-  border: 1px solid #f5d1d1;
+  color: #b42318;
+  background: #fff0f0;
+  border: 1px solid #f4cccc;
 }
 
 .mensagem-sucesso {
-  color: #26734d;
-  background-color: #edf9f1;
-  border: 1px solid #ccebd6;
+  color: #267342;
+  background: #eaf7ee;
+  border: 1px solid #c9ead5;
 }
 
-@media (max-width: 600px) {
-  .cadastro-boletos {
-    padding: 24px 16px;
-    align-items: flex-start;
+/* BOTÕES */
+
+.boleto-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #eeeaf3;
+}
+
+.boleto-acoes button {
+  min-height: 46px;
+  padding: 0 23px;
+  border-radius: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.boleto-botao-limpar {
+  border: 1px solid #d9d1e3;
+  background: #ffffff;
+  color: #4c1686;
+}
+
+.boleto-botao-limpar:hover:not(:disabled) {
+  background: #f5f0fa;
+}
+
+.boleto-botao {
+  border: none;
+  background: linear-gradient(135deg, #54208a, #301052);
+  color: #ffffff;
+}
+
+.boleto-botao:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(48, 16, 82, 0.2);
+}
+
+.boleto-acoes button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* RODAPÉ */
+
+.boletos-footer {
+  padding: 25px 0 10px;
+  color: #898398;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+  .boletos-content {
+    padding: 20px 15px;
+  }
+
+  .boletos-banner {
+    padding: 30px 23px;
+  }
+
+  .boletos-banner h1 {
+    font-size: 23px;
   }
 
   .boleto-card {
-    padding: 25px 20px;
+    padding: 22px 18px;
   }
 
-  .boleto-titulo {
-    font-size: 23px;
+  .boleto-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .boleto-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .boleto-acoes button {
+    width: 100%;
   }
 }

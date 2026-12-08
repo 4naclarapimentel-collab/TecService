@@ -31,6 +31,8 @@ const despesaController = new DespesaController();
 // ROTAS PÚBLICAS (Sem necessidade de token)
 // ==========================================
 routes.post('/login', (req, res) => authController.login(req, res));
+routes.get('/setup-status', (req, res) => usuarioController.statusSetup(req, res));
+routes.post('/primeiro-acesso', (req, res) => usuarioController.primeiroAcesso(req, res));
 routes.post('/reset-password', (req, res) => authController.resetPassword(req, res));
 routes.post(
   '/usuarios',

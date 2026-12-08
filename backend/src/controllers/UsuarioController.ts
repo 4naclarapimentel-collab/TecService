@@ -62,6 +62,52 @@ export class UsuarioController {
     }
   }
 
+  // GET /setup-status -> informa se o sistema ainda não tem nenhum usuário
+  async statusSetup(req: Request, res: Response) {
+    try {
+      const total = await prisma.usuario.count();
+      return res.json({ precisaConfigurar: total === 0 });
+    } catch (error) {
+      console.error('Erro ao verificar configuração inicial:', error);
+      return res.status(500).json({ error: 'Erro interno no servidor.' });
+    }
+  }
+
+  // POST /primeiro-acesso -> cria o PROPRIETARIO, somente se não existir nenhum usuário
+  async primeiroAcesso(req: Request, res: Response) {
+    try {
+      const total = await prisma.usuario.count();
+
+      if (total > 0) {
+        return res.status(403).json({
+          error: 'O sistema já foi configurado. Peça ao proprietário para criar seu acesso.',
+        });
+      }
+
+      const { nome, email, senha, telefone, cpf } = req.body;
+
+      if (!nome || !email || !senha || !telefone || !cpf) {
+        return res.status(400).json({ error: 'Todos os campos obrigatórios devem ser preenchidos.' });
+      }
+
+      if (String(senha).length < 6) {
+        return res.status(400).json({ error: 'A senha deve ter pelo menos 6 caracteres.' });
+      }
+
+      const hashSenha = await bcrypt.hash(senha, 10);
+
+      const proprietario = await prisma.usuario.create({
+        data: { nome, email, senha: hashSenha, telefone, cpf, perfil: 'PROPRIETARIO' },
+        select: { id_usuario: true, nome: true, email: true, perfil: true },
+      });
+
+      return res.status(201).json(proprietario);
+    } catch (error) {
+      console.error('Erro no primeiro acesso:', error);
+      return res.status(500).json({ error: 'Erro interno ao criar o proprietário.' });
+    }
+  }
+
   // Listar todos os usuários
   async listar(req: Request, res: Response) {
     try {

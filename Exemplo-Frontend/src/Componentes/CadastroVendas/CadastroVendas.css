@@ -1,59 +1,113 @@
 
-/* CADASTRO DE VENDAS - TECSERVICE */
+/* ESTRUTURA DA PÁGINA */
+
+.vendas-dashboard {
+  min-height: 100vh;
+  background: #f7f6fb;
+}
+
+.vendas-main {
+  min-width: 0;
+  background: #f7f6fb;
+}
 
 .venda-page {
-  min-height: 100vh;
   width: 100%;
+  max-width: 1250px;
+  min-height: calc(100vh - 70px);
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
+  padding: 30px;
+  margin: 0 auto;
   background: #f7f6fb;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #29243a;
 }
 
-/* CARTÃO PRINCIPAL */
+/* BANNER ROXO */
+
+.venda-banner {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 38px 36px;
+  margin-bottom: 28px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #301052, #57218c);
+  color: #ffffff;
+}
+
+.venda-banner-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #dfc48e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.venda-banner h1 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.venda-banner p {
+  margin: 0;
+  color: #eee5f8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* CARTÃO DO FORMULÁRIO */
 
 .venda-card {
   width: 100%;
-  max-width: 760px;
-  padding: 38px;
   box-sizing: border-box;
-  background: #ffffff;
+  padding: 30px;
   border: 1px solid #eeeaf3;
-  border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(48, 16, 82, 0.07);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(48, 16, 82, 0.04);
 }
 
-/* CABEÇALHO */
+/* CABEÇALHO DO CARTÃO */
 
 .venda-header {
-  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eeeaf3;
 }
 
-.venda-etiqueta {
-  display: inline-block;
-  margin-bottom: 12px;
-  color: #a17b3e;
-  font-size: 11px;
+.venda-heading-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eee5f8;
+  color: #4c1686;
+  font-size: 25px;
   font-weight: 700;
-  letter-spacing: 1.8px;
 }
 
-.venda-header h1 {
-  margin: 0 0 10px;
+.venda-header h2 {
+  margin: 0 0 5px;
   color: #301052;
-  font-size: 27px;
-  font-weight: 700;
+  font-size: 19px;
+  font-weight: 800;
 }
 
 .venda-header p {
   margin: 0;
-  color: #777080;
+  color: #898398;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 /* FORMULÁRIO */
@@ -74,7 +128,7 @@
   gap: 9px;
   min-width: 0;
   color: #494258;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -84,26 +138,26 @@
 
 .venda-campo input {
   width: 100%;
-  height: 45px;
-  padding: 0 13px;
+  min-height: 47px;
+  padding: 12px 14px;
   box-sizing: border-box;
-  border: 1px solid #e5dfed;
-  border-radius: 8px;
+  border: 1px solid #e2dee8;
+  border-radius: 10px;
   outline: none;
   background: #fdfcfe;
   color: #29243a;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   transition: 0.2s;
 }
 
 .venda-campo input::placeholder {
-  color: #aaa3b7;
+  color: #aaa5b2;
 }
 
 .venda-campo input:focus {
-  border-color: #70439b;
+  border-color: #7b4aa7;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(76, 22, 134, 0.08);
 }
@@ -194,10 +248,10 @@
 
 .venda-acoes button {
   min-width: 190px;
-  min-height: 45px;
+  min-height: 46px;
   padding: 12px 20px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: linear-gradient(135deg, #54208a, #301052);
   color: #ffffff;
   font-family: inherit;
@@ -239,20 +293,32 @@
   border: 1px solid #f4cccc;
 }
 
+/* RODAPÉ */
+
+.venda-footer {
+  padding: 25px 0 10px;
+  color: #898398;
+  text-align: center;
+  font-size: 12px;
+}
+
 /* RESPONSIVIDADE */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .venda-page {
-    align-items: flex-start;
-    padding: 22px 14px;
+    padding: 20px 15px;
+  }
+
+  .venda-banner {
+    padding: 30px 23px;
+  }
+
+  .venda-banner h1 {
+    font-size: 23px;
   }
 
   .venda-card {
-    padding: 25px 19px;
-  }
-
-  .venda-header h1 {
-    font-size: 23px;
+    padding: 22px 18px;
   }
 
   .venda-campos {
@@ -262,6 +328,10 @@
 
   .venda-valor {
     grid-column: auto;
+  }
+
+  .venda-acoes {
+    flex-direction: column;
   }
 
   .venda-acoes button {

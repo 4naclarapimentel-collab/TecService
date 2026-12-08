@@ -1,4 +1,4 @@
-
+import { authHeaders } from "../../api";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,7 +13,7 @@ const menu = [
   { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
   { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
   { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
 ];
 
 const formularioInicial = {
@@ -22,8 +22,6 @@ const formularioInicial = {
   telefone: "",
   email: "",
   endereco: "",
-  senha: "",
-  confirmarSenha: "",
 };
 
 function CadastroCliente() {
@@ -52,23 +50,21 @@ function CadastroCliente() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (form.senha !== form.confirmarSenha) {
-  setErro("As senhas não coincidem. Verifique e tente novamente.");
-  setMensagem("");
-  return;
-}
-
     setCarregando(true);
     setMensagem("");
     setErro("");
 
     try {
-      const response = await fetch("http://localhost:3000/Cliente", {
+      const response = await fetch("http://localhost:3000/clientes", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-       body: JSON.stringify((({ confirmarSenha, ...dados }) => dados)(form)),
+        headers: authHeaders(),
+        body: JSON.stringify({
+          nome: form.nome,
+          documento: form.cpf,
+          telefone: form.telefone,
+          email: form.email,
+          endereco: form.endereco,
+        }),
       });
 
       const data = await response.json();
@@ -188,7 +184,6 @@ function CadastroCliente() {
 
             <div className="cliente-fields-grid">
 
-
               <label>
                 Nome completo <span>*</span>
                 <input
@@ -248,47 +243,6 @@ function CadastroCliente() {
                   required
                 />
               </label>
-
-            </div>
-          </section>
-
-          <section className="cliente-form-card">
-
-            <div className="cliente-section-heading">
-              <div className="cliente-section-icon">♧</div>
-
-              <div>
-                <h2>Dados de acesso</h2>
-                <p>Defina a senha de acesso do cliente</p>
-              </div>
-            </div>
-
-            <div className="cliente-fields-grid">
-
-              <label>
-                Senha <span>*</span>
-                <input
-                  type="password"
-                  name="senha"
-                  value={form.senha}
-                  onChange={handleChange}
-                  placeholder="Digite a senha"
-                  required
-                />
-              </label>
-
-              
-                <label>
-    Confirmar senha <span>*</span>
-    <input
-      type="password"
-      name="confirmarSenha"
-      value={form.confirmarSenha}
-      onChange={handleChange}
-      placeholder="Digite novamente a senha"
-      required
-    />
-  </label>
 
             </div>
           </section>

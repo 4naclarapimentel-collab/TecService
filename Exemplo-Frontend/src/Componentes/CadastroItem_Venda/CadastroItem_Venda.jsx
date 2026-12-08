@@ -1,4 +1,4 @@
-
+import { authHeaders } from "../../api";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,7 +13,7 @@ const menu = [
   { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
   { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
   { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
 ];
 
 function CadastroItem_Venda() {
@@ -81,12 +81,10 @@ function CadastroItem_Venda() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/Item_Venda",
+        "http://localhost:3000/itens-venda",
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: authHeaders(),
           body: JSON.stringify({
             quantidade: Number(form.quantidade),
             valor_unitario: Number(form.valor_unitario),

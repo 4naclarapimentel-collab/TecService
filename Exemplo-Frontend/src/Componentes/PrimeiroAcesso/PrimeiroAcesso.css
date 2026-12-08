@@ -1,0 +1,49 @@
+.cadastro-shell {
+  width: 100%;
+  max-width: 560px;
+  padding: 48px 56px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 20px 55px rgba(22, 47, 84, 0.12);
+}
+
+.cadastro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cadastro-full {
+  grid-column: 1 / -1;
+}
+
+.cadastro-sucesso {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #e8f6ee;
+  color: #1f7a4d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cadastro-voltar {
+  margin-left: 5px;
+  color: #287fbe;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cadastro-voltar:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .cadastro-shell {
+    padding: 32px 22px;
+  }
+
+  .cadastro-grid {
+    grid-template-columns: 1fr;
+  }
+}

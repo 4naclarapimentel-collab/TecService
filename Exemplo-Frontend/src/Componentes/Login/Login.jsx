@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./login.css";
 
@@ -109,9 +109,20 @@ export function Login() {
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
 
+  const [primeiroAcesso, setPrimeiroAcesso] = useState(false);
+
   const navigate = useNavigate();
 
+  // Só mostra o "primeiro acesso" enquanto não existe nenhum usuário no sistema
+  useEffect(() => {
+    fetch("http://localhost:3000/setup-status")
+      .then((r) => r.json())
+      .then((d) => setPrimeiroAcesso(Boolean(d.precisaConfigurar)))
+      .catch(() => setPrimeiroAcesso(false));
+  }, []);
+
   // AUTENTICAÇÃO
+  
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -266,7 +277,19 @@ export function Login() {
             </button>
           </form>
 
-          {/* CADASTRO */}
+                    {/* PRIMEIRO ACESSO (só aparece se o sistema ainda não tem usuários) */}
+          {primeiroAcesso && (
+            <p className="register-link">
+              Primeiro acesso?
+
+              <button
+                type="button"
+                onClick={() => navigate("/PrimeiroAcesso")}
+              >
+                Cadastre-se aqui
+              </button>
+            </p>
+          )}
           <p className="register-link">
             Primeiro acesso?
 

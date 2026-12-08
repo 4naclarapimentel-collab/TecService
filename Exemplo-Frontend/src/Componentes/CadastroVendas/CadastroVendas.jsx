@@ -13,7 +13,7 @@ const menu = [
   { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
   { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
   { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+ { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
 ];
 
 function CadastroVendas() {
@@ -42,9 +42,31 @@ function CadastroVendas() {
   async function handleSubmit(event) {
     event.preventDefault();
 
-    setCarregando(true);
     setMensagem("");
     setErro("");
+
+    if (!form.data_venda || !form.id_cliente || !form.valor_total) {
+      setErro("Preencha todos os campos.");
+      return;
+    }
+
+    if (
+      !Number.isInteger(Number(form.id_cliente)) ||
+      Number(form.id_cliente) <= 0
+    ) {
+      setErro("Informe um ID de cliente válido.");
+      return;
+    }
+
+    if (
+      !Number.isFinite(Number(form.valor_total)) ||
+      Number(form.valor_total) < 0
+    ) {
+      setErro("Informe um valor total válido.");
+      return;
+    }
+
+    setCarregando(true);
 
     try {
       const response = await fetch("http://localhost:3000/Vendas", {
@@ -62,7 +84,9 @@ function CadastroVendas() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Erro ao cadastrar venda.");
+        throw new Error(
+          data.error || data.erro || "Erro ao cadastrar venda."
+        );
       }
 
       setMensagem("Venda cadastrada com sucesso!");
@@ -107,6 +131,7 @@ function CadastroVendas() {
         <div className="sidebar-bottom">
           <div className="sidebar-profile">
             <div className="profile-avatar">A</div>
+
             <div>
               <strong>Administrador</strong>
               <span>Gestor do sistema</span>
@@ -130,23 +155,45 @@ function CadastroVendas() {
           </div>
         </header>
 
-        <main className="venda-page">
-          <section className="venda-card">
-            <header className="venda-header">
-              <span className="venda-etiqueta">
-                TECSERVICE • COMERCIAL
+        <div className="venda-page">
+
+          {/* BANNER ROXO */}
+          <section className="venda-banner">
+            <div>
+              <span className="venda-banner-tag">
+                CONTROLE COMERCIAL
               </span>
-              <h1>Registrar venda</h1>
+
+              <h1>Cadastro de Vendas</h1>
+
               <p>
-                Preencha as informações abaixo para registrar uma nova venda
-                no sistema.
+                Registre novas vendas, acompanhe os valores e gerencie
+                as informações comerciais do sistema.
               </p>
+            </div>
+          </section>
+
+          {/* FORMULÁRIO */}
+          <section className="venda-card">
+
+            <header className="venda-header">
+              <div className="venda-heading-icon">+</div>
+
+              <div>
+                <h2>Dados da venda</h2>
+                <p>
+                  Preencha as informações abaixo para registrar uma
+                  nova venda no sistema.
+                </p>
+              </div>
             </header>
 
             <form onSubmit={handleSubmit} className="venda-form">
               <div className="venda-campos">
+
                 <label className="venda-campo">
                   <span>Data da venda</span>
+
                   <input
                     type="date"
                     name="data_venda"
@@ -158,6 +205,7 @@ function CadastroVendas() {
 
                 <label className="venda-campo">
                   <span>ID do cliente</span>
+
                   <input
                     type="number"
                     name="id_cliente"
@@ -168,13 +216,18 @@ function CadastroVendas() {
                     step="1"
                     required
                   />
-                  <small>Informe o identificador do cliente cadastrado.</small>
+
+                  <small>
+                    Informe o identificador do cliente cadastrado.
+                  </small>
                 </label>
 
                 <label className="venda-campo venda-valor">
                   <span>Valor total da venda</span>
+
                   <div className="venda-input-prefixo">
                     <span>R$</span>
+
                     <input
                       type="number"
                       name="valor_total"
@@ -187,8 +240,10 @@ function CadastroVendas() {
                     />
                   </div>
                 </label>
+
               </div>
 
+              {/* RESUMO DO VALOR */}
               <div className="venda-resumo">
                 <div className="venda-resumo-icone">
                   <span>R$</span>
@@ -196,6 +251,7 @@ function CadastroVendas() {
 
                 <div>
                   <span>Valor informado</span>
+
                   <strong>
                     {Number(form.valor_total || 0).toLocaleString("pt-BR", {
                       style: "currency",
@@ -205,27 +261,35 @@ function CadastroVendas() {
                 </div>
               </div>
 
+              {/* MENSAGENS */}
+              {mensagem && (
+                <p className="venda-feedback sucesso" role="status">
+                  {mensagem}
+                </p>
+              )}
+
+              {erro && (
+                <p className="venda-feedback erro" role="alert">
+                  {erro}
+                </p>
+              )}
+
+              {/* BOTÃO */}
               <div className="venda-acoes">
                 <button type="submit" disabled={carregando}>
                   {carregando ? "Registrando..." : "Registrar venda"}
                   {!carregando && <span aria-hidden="true"> →</span>}
                 </button>
               </div>
+
             </form>
-
-            {mensagem && (
-              <p className="venda-feedback sucesso" role="status">
-                {mensagem}
-              </p>
-            )}
-
-            {erro && (
-              <p className="venda-feedback erro" role="alert">
-                {erro}
-              </p>
-            )}
           </section>
-        </main>
+
+          <footer className="venda-footer">
+            TecService © 2026 - Sistema de Gestão
+          </footer>
+
+        </div>
       </main>
     </div>
   );

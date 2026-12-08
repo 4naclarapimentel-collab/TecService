@@ -1,4 +1,4 @@
-
+import { authHeaders } from "../../api";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../home/home.css";
@@ -12,7 +12,7 @@ const menu = [
   { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
   { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
   { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
 ];
 
 function CadastroAdministrador() {
@@ -65,11 +65,9 @@ function CadastroAdministrador() {
     try {
       const { confirmarSenha, ...dadosAdministrador } = form;
 
-      const response = await fetch("http://localhost:3000/Administrador", {
+      const response = await fetch("http://localhost:3000/usuarios", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: authHeaders(),
         body: JSON.stringify(dadosAdministrador),
       });
 

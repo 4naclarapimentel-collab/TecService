@@ -1,4 +1,4 @@
-
+import { authHeaders } from "../../api";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -13,7 +13,7 @@ const menu = [
   { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
   { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
   { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
 ];
 
 function CadastroProduto() {
@@ -48,15 +48,13 @@ function CadastroProduto() {
     setErro("");
 
     try {
-      const response = await fetch("http://localhost:3000/Produto", {
+      const response = await fetch("http://localhost:3000/produtos", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: authHeaders(),
         body: JSON.stringify({
           ...form,
           preco_venda: Number(form.preco_venda),
-          quantidade_historico: Number(form.quantidade_historico),
+          quantidade_estoque: Number(form.quantidade_historico),
         }),
       });
 
