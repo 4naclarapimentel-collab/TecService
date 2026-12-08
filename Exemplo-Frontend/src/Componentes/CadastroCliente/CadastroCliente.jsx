@@ -1,17 +1,33 @@
+
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+
+import "../home/home.css";
 import "./CadastroCliente.css";
 
-function CadastroCliente() {
-  const [form, setForm] = useState({
-    tipo: "",
-    nome: "",
-    cpf: "",
-    telefone: "",
-    email: "",
-    endereco: "",
-    senha: "",
-  });
+const menu = [
+  { titulo: "Visão geral", rota: "/Home", icone: "⌂" },
+  { titulo: "Clientes", rota: "/CadastroCliente", icone: "♙" },
+  { titulo: "Produtos", rota: "/CadastroProduto", icone: "▣" },
+  { titulo: "Vendas", rota: "/CadastroVendas", icone: "↗" },
+  { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
+  { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
+  { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
+  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+];
 
+const formularioInicial = {
+  nome: "",
+  cpf: "",
+  telefone: "",
+  email: "",
+  endereco: "",
+  senha: "",
+  confirmarSenha: "",
+};
+
+function CadastroCliente() {
+  const [form, setForm] = useState(formularioInicial);
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
@@ -23,10 +39,24 @@ function CadastroCliente() {
       ...prev,
       [name]: value,
     }));
+
+    setMensagem("");
+    setErro("");
+  }
+
+  function limparFormulario() {
+    setForm(formularioInicial);
+    setMensagem("");
+    setErro("");
   }
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (form.senha !== form.confirmarSenha) {
+  setErro("As senhas não coincidem. Verifique e tente novamente.");
+  setMensagem("");
+  return;
+}
 
     setCarregando(true);
     setMensagem("");
@@ -38,7 +68,7 @@ function CadastroCliente() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+       body: JSON.stringify((({ confirmarSenha, ...dados }) => dados)(form)),
       });
 
       const data = await response.json();
@@ -48,150 +78,264 @@ function CadastroCliente() {
       }
 
       setMensagem("Cliente cadastrado com sucesso!");
+      setForm(formularioInicial);
 
-      setForm({
-        tipo: "",
-        nome: "",
-        cpf: "",
-        telefone: "",
-        email: "",
-        endereco: "",
-        senha: "",
-      });
     } catch (error) {
-      setErro(error.message || "Não foi possível conectar ao servidor.");
+      setErro(
+        error.message || "Não foi possível conectar ao servidor."
+      );
     } finally {
       setCarregando(false);
     }
   }
 
   return (
-    <main className="cadastro-page">
-      <section className="cadastro-card">
+    <div className="dashboard cliente-dashboard">
 
-        {/* Painel da identidade visual */}
-        <div className="cadastro-logo">
-          <img
-            src="/logo-tecservice.png"
-            alt="TecService - Sistemas e Soluções"
-          />
+      {/* MENU LATERAL */}
+      <aside className="sidebar">
+
+        <div className="brand">
+          <div className="brand-symbol">T</div>
+
+          <div>
+            <h2>TecService</h2>
+            <span>GESTÃO INTELIGENTE</span>
+          </div>
         </div>
 
-        {/* Formulário */}
-        <div className="cadastro-content">
-          <header className="cadastro-header">
-            <h1>Cadastrar cliente</h1>
+        <div className="menu-label">MENU PRINCIPAL</div>
+
+        <nav className="sidebar-menu">
+          {menu.map((item) => (
+            <Link
+              key={item.rota}
+              to={item.rota}
+              className={`menu-item ${
+                item.rota === "/CadastroCliente" ? "active" : ""
+              }`}
+            >
+              <span className="menu-icon">{item.icone}</span>
+              {item.titulo}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="sidebar-profile">
+            <div className="profile-avatar">T</div>
+
+            <div>
+              <strong>TecService</strong>
+              <span>Área administrativa</span>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      {/* CONTEÚDO PRINCIPAL */}
+      <main className="dashboard-main cliente-main">
+
+        {/* CABEÇALHO */}
+        <header className="topbar">
+          <div>
+            <span className="breadcrumb">
+              Painel / Cadastros / Clientes
+            </span>
+
+            <h1>Cadastro de clientes</h1>
+          </div>
+
+          <div className="topbar-right">
+            <span className="status-dot"></span>
+            <span>Sistema online</span>
+            <div className="topbar-avatar">T</div>
+          </div>
+        </header>
+
+        {/* BANNER */}
+        <section className="cliente-banner">
+          <div>
+            <span className="cliente-banner-tag">
+              PAINEL ADMINISTRATIVO
+            </span>
+
+            <h2>Novo cliente</h2>
+
             <p>
-              Preencha os dados para cadastrar um novo cliente
-              no sistema.
+              Preencha as informações abaixo para cadastrar
+              um novo cliente no TecService.
             </p>
-          </header>
+          </div>
 
-          <form onSubmit={handleSubmit} className="cadastro-form">
+          <div className="cliente-banner-symbol">T</div>
+        </section>
 
-            <label>
-              Tipo
-              <input
-                type="text"
-                name="tipo"
-                value={form.tipo}
-                onChange={handleChange}
-                placeholder="Digite o tipo"
-                required
-              />
-            </label>
+        {/* FORMULÁRIO */}
+        <form onSubmit={handleSubmit} className="cliente-form">
 
-            <label>
-              Nome
-              <input
-                type="text"
-                name="nome"
-                value={form.nome}
-                onChange={handleChange}
-                placeholder="Digite o nome"
-                required
-              />
-            </label>
+          <section className="cliente-form-card">
 
-            <label>
-              CPF
-              <input
-                type="text"
-                name="cpf"
-                value={form.cpf}
-                onChange={handleChange}
-                placeholder="Digite o CPF"
-                required
-              />
-            </label>
+            <div className="cliente-section-heading">
+              <div className="cliente-section-icon">♙</div>
 
-            <label>
-              Telefone
-              <input
-                type="tel"
-                name="telefone"
-                value={form.telefone}
-                onChange={handleChange}
-                placeholder="Digite o telefone"
-                required
-              />
-            </label>
+              <div>
+                <h2>Informações do cliente</h2>
+                <p>Dados pessoais e informações de contato</p>
+              </div>
+            </div>
 
-            <label>
-              E-mail
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder="Digite o e-mail"
-                required
-              />
-            </label>
+            <div className="cliente-fields-grid">
 
-            <label>
-              Endereço
-              <input
-                type="text"
-                name="endereco"
-                value={form.endereco}
-                onChange={handleChange}
-                placeholder="Digite o endereço"
-                required
-              />
-            </label>
 
-            <label>
-              Senha
-              <input
-                type="password"
-                name="senha"
-                value={form.senha}
-                onChange={handleChange}
-                placeholder="Digite a senha"
-                required
-              />
-            </label>
+              <label>
+                Nome completo <span>*</span>
+                <input
+                  type="text"
+                  name="nome"
+                  value={form.nome}
+                  onChange={handleChange}
+                  placeholder="Digite o nome completo"
+                  required
+                />
+              </label>
 
-            <button type="submit" disabled={carregando}>
-              {carregando ? "Cadastrando..." : "Cadastrar"}
+              <label>
+                CPF <span>*</span>
+                <input
+                  type="text"
+                  name="cpf"
+                  value={form.cpf}
+                  onChange={handleChange}
+                  placeholder="Digite o CPF"
+                  required
+                />
+              </label>
+
+              <label>
+                Telefone <span>*</span>
+                <input
+                  type="tel"
+                  name="telefone"
+                  value={form.telefone}
+                  onChange={handleChange}
+                  placeholder="(00) 00000-0000"
+                  required
+                />
+              </label>
+
+              <label>
+                E-mail <span>*</span>
+                <input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Digite o e-mail"
+                  required
+                />
+              </label>
+
+              <label>
+                Endereço <span>*</span>
+                <input
+                  type="text"
+                  name="endereco"
+                  value={form.endereco}
+                  onChange={handleChange}
+                  placeholder="Rua, número, bairro e cidade"
+                  required
+                />
+              </label>
+
+            </div>
+          </section>
+
+          <section className="cliente-form-card">
+
+            <div className="cliente-section-heading">
+              <div className="cliente-section-icon">♧</div>
+
+              <div>
+                <h2>Dados de acesso</h2>
+                <p>Defina a senha de acesso do cliente</p>
+              </div>
+            </div>
+
+            <div className="cliente-fields-grid">
+
+              <label>
+                Senha <span>*</span>
+                <input
+                  type="password"
+                  name="senha"
+                  value={form.senha}
+                  onChange={handleChange}
+                  placeholder="Digite a senha"
+                  required
+                />
+              </label>
+
+              
+                <label>
+    Confirmar senha <span>*</span>
+    <input
+      type="password"
+      name="confirmarSenha"
+      value={form.confirmarSenha}
+      onChange={handleChange}
+      placeholder="Digite novamente a senha"
+      required
+    />
+  </label>
+
+            </div>
+          </section>
+
+          {/* BOTÕES */}
+          <div className="cliente-actions">
+
+            <button
+              type="button"
+              className="cliente-btn-clear"
+              onClick={limparFormulario}
+              disabled={carregando}
+            >
+              ↻ Limpar campos
             </button>
-          </form>
 
-          {mensagem && (
-            <p className="sucesso" role="status">
-              {mensagem}
-            </p>
-          )}
+            <button
+              type="submit"
+              className="cliente-btn-save"
+              disabled={carregando}
+            >
+              {carregando ? "Cadastrando..." : "▣ Salvar cadastro"}
+            </button>
 
-          {erro && (
-            <p className="erro" role="alert">
-              {erro}
-            </p>
-          )}
-        </div>
-      </section>
-    </main>
+          </div>
+
+        </form>
+
+        {/* MENSAGENS */}
+        {mensagem && (
+          <p className="cliente-message sucesso" role="status">
+            ✓ {mensagem}
+          </p>
+        )}
+
+        {erro && (
+          <p className="cliente-message erro" role="alert">
+            {erro}
+          </p>
+        )}
+
+        <footer className="dashboard-footer">
+          TecService © 2026 — Sistema de Gestão Empresarial
+        </footer>
+
+      </main>
+    </div>
   );
 }
 

@@ -1,251 +1,325 @@
-/* CONFIGURAÇÃO GERAL */
 
-* {
-  box-sizing: border-box;
-}
+/* CADASTRO DE CLIENTES - TECSERVICE */
 
-.cadastro-page {
+.cliente-dashboard {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 20px;
-
-  background:
-    radial-gradient(circle at top left, #dce9fb 0%, transparent 38%),
-    radial-gradient(circle at bottom right, #d5e4f8 0%, transparent 35%),
-    #edf3fc;
-
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f6fb;
+  color: #29243a;
 }
 
-/* CARTÃO PRINCIPAL */
+/* ÁREA PRINCIPAL */
 
-.cadastro-card {
-  width: 100%;
-  max-width: 1120px;
-  min-height: 720px;
-
-  display: flex;
-
-  background: #ffffff;
-  border-radius: 28px;
-  overflow: hidden;
-
-  box-shadow: 0 18px 45px rgba(12, 42, 86, 0.15);
-}
-
-/* PAINEL DA LOGO */
-
-.cadastro-logo {
-  width: 38%;
-  min-height: 720px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 35px;
-
-  background:
-    linear-gradient(145deg, #173c70 0%, #08244d 55%, #061b3c 100%);
-}
-
-.cadastro-logo img {
-  width: 100%;
-  max-width: 370px;
-  height: auto;
-  object-fit: contain;
-}
-
-/* ÁREA DO FORMULÁRIO */
-
-.cadastro-content {
-  width: 62%;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  padding: 35px 65px;
+.cliente-dashboard .dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 38px;
 }
 
 /* CABEÇALHO */
 
-.cadastro-header {
-  text-align: center;
-  margin-bottom: 24px;
+.cliente-main .topbar {
+  margin-bottom: 27px;
 }
 
-.cadastro-header h1 {
-  margin: 0 0 9px;
+.cliente-main .breadcrumb {
+  color: #9992a5;
+  font-size: 11px;
+}
 
-  color: #102e59;
-  font-size: 2rem;
+.cliente-main .topbar h1 {
+  color: #29243a;
+  font-size: 25px;
+  margin-top: 9px;
+}
+
+/* BANNER */
+
+.cliente-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+
+  min-height: 190px;
+  padding: 30px 32px;
+  margin-bottom: 25px;
+
+  border-radius: 15px;
+  background: linear-gradient(110deg, #301052, #57218c);
+  color: white;
+}
+
+.cliente-banner-tag {
+  color: #dfc48e;
+  font-size: 10px;
   font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.cadastro-header p {
-  margin: 0;
+.cliente-banner h2 {
+  margin: 15px 0 8px;
+  font-size: 24px;
+}
 
-  color: #7188aa;
-  font-size: 0.98rem;
-  line-height: 1.5;
+.cliente-banner p {
+  max-width: 520px;
+  margin: 0;
+  color: #e4d8ef;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cliente-banner-symbol {
+  position: absolute;
+  right: 65px;
+  top: 5px;
+
+  color: rgba(255, 255, 255, 0.08);
+  font-size: 145px;
+  font-weight: 800;
 }
 
 /* FORMULÁRIO */
 
-.cadastro-form {
+.cliente-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 20px;
 }
 
-.cadastro-form label {
+.cliente-form-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #eeeaf3;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(48, 16, 82, 0.025);
+}
+
+/* TÍTULOS DAS SEÇÕES */
+
+.cliente-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding-bottom: 18px;
+  margin-bottom: 23px;
+
+  border-bottom: 1px solid #eeeaf3;
+}
+
+.cliente-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  border-radius: 11px;
+  background: #eee5f8;
+  color: #4c1686;
+
+  font-size: 21px;
+}
+
+.cliente-section-heading h2 {
+  margin: 0 0 5px;
+  color: #29243a;
+  font-size: 15px;
+}
+
+.cliente-section-heading p {
+  margin: 0;
+  color: #9690a3;
+  font-size: 11px;
+}
+
+/* CAMPOS */
+
+.cliente-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 18px;
+}
+
+.cliente-fields-grid label {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
 
-  color: #18365f;
-  font-size: 0.85rem;
+  color: #494258;
+  font-size: 12px;
   font-weight: 600;
 }
 
-.cadastro-form input {
+.cliente-fields-grid label span {
+  display: inline;
+  color: #8b42b8;
+}
+
+.cliente-fields-grid input {
   width: 100%;
-  height: 43px;
+  height: 44px;
+  padding: 0 13px;
 
-  padding: 0 16px;
-
-  border: 1px solid #c6d7ee;
-  border-radius: 12px;
+  border: 1px solid #e5dfed;
+  border-radius: 8px;
 
   background: #ffffff;
-
-  color: #17365f;
-  font-size: 0.95rem;
+  color: #29243a;
+  font-size: 12px;
 
   outline: none;
-
-  transition: 0.2s ease;
+  transition: 0.2s;
 }
 
-.cadastro-form input::placeholder {
-  color: #8a9fbd;
+.cliente-fields-grid input::placeholder {
+  color: #aaa3b7;
 }
 
-.cadastro-form input:focus {
-  border-color: #315d98;
-  box-shadow: 0 0 0 3px rgba(49, 93, 152, 0.10);
+.cliente-fields-grid input:focus {
+  border-color: #70439b;
+  box-shadow: 0 0 0 3px rgba(76, 22, 134, 0.08);
 }
 
-/* BOTÃO */
+/* BOTÕES */
 
-.cadastro-form button {
-  width: 100%;
-  height: 49px;
+.cliente-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 2px;
+}
 
-  margin-top: 5px;
+.cliente-actions button {
+  min-height: 44px;
+  padding: 0 21px;
 
-  border: none;
-  border-radius: 12px;
-
-  background: linear-gradient(135deg, #12396e, #071f46);
-
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 700;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
 
   cursor: pointer;
-
-  transition: 0.2s ease;
+  transition: 0.2s;
 }
 
-.cadastro-form button:hover {
-  background: #1d4b85;
-  transform: translateY(-1px);
+.cliente-btn-clear {
+  color: #5c4770;
+  background: #ffffff;
+  border: 1px solid #cbb8dc;
 }
 
-.cadastro-form button:disabled {
-  opacity: 0.7;
+.cliente-btn-clear:hover {
+  background: #f5effa;
+}
+
+.cliente-btn-save {
+  color: #ffffff;
+  background: #4c1686;
+  border: 1px solid #4c1686;
+}
+
+.cliente-btn-save:hover {
+  background: #301052;
+}
+
+.cliente-actions button:disabled {
+  opacity: 0.6;
   cursor: wait;
-  transform: none;
 }
 
 /* MENSAGENS */
 
-.sucesso,
-.erro {
-  margin-top: 16px;
-  padding: 12px 14px;
-
-  border-radius: 10px;
-  font-size: 0.9rem;
+.cliente-message {
+  margin: 17px 0;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 12px;
   font-weight: 600;
 }
 
-.sucesso {
+.cliente-message.sucesso {
   background: #eaf7ef;
   color: #247044;
+  border: 1px solid #c9ead5;
 }
 
-.erro {
+.cliente-message.erro {
   background: #fff0f0;
   color: #b42318;
+  border: 1px solid #f4cccc;
+}
+
+/* RODAPÉ */
+
+.cliente-dashboard .dashboard-footer {
+  padding: 25px 0 5px;
+  text-align: center;
+  color: #a39cad;
+  font-size: 10px;
 }
 
 /* RESPONSIVIDADE */
 
-@media (max-width: 850px) {
-  .cadastro-card {
-    max-width: 580px;
-    min-height: auto;
-    flex-direction: column;
+@media (max-width: 1000px) {
+  .cliente-dashboard .dashboard-main {
+    padding: 25px 22px;
   }
 
-  .cadastro-logo {
-    width: 100%;
-    min-height: 170px;
-    padding: 25px;
-  }
-
-  .cadastro-logo img {
-    max-width: 230px;
-    max-height: 120px;
-  }
-
-  .cadastro-content {
-    width: 100%;
-    padding: 35px 30px;
+  .cliente-banner-symbol {
+    right: 25px;
   }
 }
 
-@media (max-width: 480px) {
-  .cadastro-page {
-    padding: 15px;
+@media (max-width: 750px) {
+  .cliente-dashboard {
+    flex-direction: column;
   }
 
-  .cadastro-card {
-    border-radius: 20px;
+  .cliente-dashboard .sidebar {
+    width: 100%;
+    min-width: 0;
   }
 
-  .cadastro-logo {
-    min-height: 140px;
+  .cliente-dashboard .dashboard-main {
+    width: 100%;
+    padding: 22px 17px;
   }
 
-  .cadastro-logo img {
-    max-width: 190px;
+  .cliente-banner-symbol {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .cliente-fields-grid {
+    grid-template-columns: 1fr;
   }
 
-  .cadastro-content {
-    padding: 28px 20px;
+  .cliente-form-card {
+    padding: 18px;
   }
 
-  .cadastro-header h1 {
-    font-size: 1.65rem;
+  .cliente-banner {
+    min-height: 160px;
+    padding: 23px;
   }
 
-  .cadastro-header p {
-    font-size: 0.88rem;
+  .cliente-banner h2 {
+    font-size: 21px;
+  }
+
+  .cliente-actions {
+    flex-direction: column;
+  }
+
+  .cliente-actions button {
+    width: 100%;
+  }
+
+  .cliente-main .topbar h1 {
+    font-size: 21px;
   }
 }
