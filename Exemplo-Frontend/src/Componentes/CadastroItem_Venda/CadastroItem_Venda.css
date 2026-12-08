@@ -1,125 +1,249 @@
- 
-.cadastro-page {
+
+/* ESTRUTURA DA PÁGINA */
+
+.item-venda-dashboard {
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 30px 15px;
-  background-color: #f4f6f9;
-  box-sizing: border-box;
+  background: #f7f6fb;
 }
 
-/* Cartão do formulário */
-.cadastro-card {
+.item-venda-main {
+  min-width: 0;
+  background: #f7f6fb;
+}
+
+.item-venda-content {
   width: 100%;
-  max-width: 500px;
+  max-width: 1250px;
+  margin: 0 auto;
   padding: 30px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
 }
 
-/* Título */
-.cadastro-card h1 {
-  margin-top: 0;
-  margin-bottom: 10px;
-  color: #222222;
-  text-align: center;
-  font-size: 26px;
-}
+/* BANNER ROXO */
 
-/* Texto de apresentação */
-.cadastro-card > p {
-  color: #666666;
-  text-align: center;
-  margin-bottom: 25px;
-  line-height: 1.5;
-}
-
-/* Organização dos campos */
-.cadastro-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Textos dos campos */
-.cadastro-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  color: #333333;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-/* Campos de preenchimento */
-.cadastro-form input {
+.item-venda-banner {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #cccccc;
-  border-radius: 6px;
-  font-size: 15px;
-  box-sizing: border-box;
-  transition: border-color 0.2s;
-}
-
-/* Destaque ao selecionar um campo */
-.cadastro-form input:focus {
-  outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
-}
-
-/* Botão de cadastro */
-.cadastro-form button {
-  padding: 13px;
-  margin-top: 5px;
-  background-color: #2563eb;
+  padding: 38px 36px;
+  margin-bottom: 28px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #301052, #57218c);
   color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
+}
+
+.item-venda-banner-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #dfc48e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.item-venda-banner h1 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.item-venda-banner p {
+  margin: 0;
+  color: #eee5f8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* CARTÃO DO FORMULÁRIO */
+
+.item-venda-card {
+  padding: 30px;
+  border: 1px solid #eeeaf3;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(48, 16, 82, 0.04);
+}
+
+/* CABEÇALHO DO CARTÃO */
+
+.item-venda-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eeeaf3;
+}
+
+.item-venda-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eee5f8;
+  color: #4c1686;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.item-venda-card-heading h2 {
+  margin: 0 0 5px;
+  color: #301052;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.item-venda-card-heading p {
+  margin: 0;
+  color: #898398;
+  font-size: 13px;
+}
+
+/* CAMPOS */
+
+.item-venda-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.item-venda-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.item-venda-field label {
+  color: #454052;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.item-venda-field input {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #e2dee8;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff;
+  color: #29243a;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.item-venda-field input::placeholder {
+  color: #aaa5b2;
+}
+
+.item-venda-field input:focus {
+  border-color: #7b4aa7;
+  box-shadow: 0 0 0 3px rgba(76, 22, 134, 0.08);
+}
+
+/* MENSAGENS */
+
+.item-venda-message {
+  padding: 12px 15px;
+  margin: 22px 0 0;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.item-venda-success {
+  background: #eaf7ee;
+  color: #267342;
+}
+
+.item-venda-error {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+/* BOTÕES */
+
+.item-venda-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.item-venda-actions button {
+  min-height: 46px;
+  padding: 0 23px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: 0.2s;
 }
 
-/* Efeito ao passar o mouse */
-.cadastro-form button:hover {
-  background-color: #1d4ed8;
+.item-venda-clear {
+  border: 1px solid #d9d1e3;
+  background: #ffffff;
+  color: #4c1686;
 }
 
-/* Botão enquanto cadastra */
-.cadastro-form button:disabled {
-  background-color: #8da9e8;
+.item-venda-clear:hover {
+  background: #f5f0fa;
+}
+
+.item-venda-submit {
+  border: none;
+  background: #4c1686;
+  color: #ffffff;
+}
+
+.item-venda-submit:hover {
+  background: #301052;
+  transform: translateY(-1px);
+}
+
+.item-venda-actions button:disabled {
+  opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
-/* Mensagem de sucesso */
-.sucesso {
-  margin-top: 20px;
-  color: #15803d;
+/* RODAPÉ */
+
+.item-venda-footer {
+  padding: 25px 0 10px;
+  color: #898398;
   text-align: center;
-  font-weight: 600;
+  font-size: 12px;
 }
 
-/* Mensagem de erro */
-.erro {
-  margin-top: 20px;
-  color: #dc2626;
-  text-align: center;
-  font-weight: 600;
-}
+/* RESPONSIVIDADE */
 
-/* Adaptação para celulares */
-@media (max-width: 480px) {
-  .cadastro-card {
-    padding: 20px;
+@media (max-width: 700px) {
+  .item-venda-content {
+    padding: 20px 15px;
   }
 
-  .cadastro-card h1 {
-    font-size: 22px;
+  .item-venda-banner {
+    padding: 30px 23px;
+  }
+
+  .item-venda-banner h1 {
+    font-size: 23px;
+  }
+
+  .item-venda-card {
+    padding: 22px 18px;
+  }
+
+  .item-venda-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .item-venda-actions {
+    flex-direction: column-reverse;
+  }
+
+  .item-venda-actions button {
+    width: 100%;
   }
 }

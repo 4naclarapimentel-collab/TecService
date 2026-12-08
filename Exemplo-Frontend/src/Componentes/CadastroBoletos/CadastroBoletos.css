@@ -1,115 +1,136 @@
+
 .cadastro-boletos {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 40px 24px;
   box-sizing: border-box;
-  background-color: #f3f4f6;
-  font-family: Arial, sans-serif;
+  background-color: #f7f6fb;
+  font-family: 'DM Sans', sans-serif;
 }
 
 .boleto-card {
   width: 100%;
-  max-width: 480px;
-  padding: 28px;
+  max-width: 560px;
+  padding: 36px;
   box-sizing: border-box;
   background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid #eeeaf3;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(48, 16, 82, 0.07);
 }
 
 .boleto-titulo {
   margin: 0 0 8px;
-  color: #1f2937;
-  font-size: 26px;
+  color: #301052;
+  font-family: 'Inter', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
 }
 
 .boleto-subtitulo {
-  margin-bottom: 24px;
-  color: #6b7280;
+  margin: 0 0 26px;
+  color: #898398;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .boleto-campo {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 9px;
+  margin-top: 19px;
 }
 
 .boleto-campo label {
-  color: #374151;
+  color: #3d3549;
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .boleto-campo input,
 .boleto-campo select {
   width: 100%;
-  padding: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
   box-sizing: border-box;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  border: 1px solid #e5dfed;
+  border-radius: 9px;
   background-color: #ffffff;
-  color: #1f2937;
-  font-size: 16px;
+  color: #29243a;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.boleto-campo input::placeholder {
+  color: #aaa4b5;
+}
+
 .boleto-campo input:focus,
 .boleto-campo select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #4c1686;
+  box-shadow: 0 0 0 3px rgba(76, 22, 134, 0.10);
 }
 
 .boleto-botao {
   width: 100%;
-  margin-top: 24px;
-  padding: 14px;
+  min-height: 49px;
+  margin-top: 28px;
+  padding: 13px 18px;
   border: none;
-  border-radius: 6px;
-  background-color: #2563eb;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #301052, #57218c);
   color: #ffffff;
-  font-size: 16px;
-  font-weight: bold;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .boleto-botao:hover {
-  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(76, 22, 134, 0.20);
 }
 
 .boleto-botao:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .boleto-mensagem {
-  margin-top: 16px;
-  font-size: 14px;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .mensagem-erro {
-  color: #b91c1c;
+  color: #a52b36;
+  background-color: #fff0f0;
+  border: 1px solid #f5d1d1;
 }
 
 .mensagem-sucesso {
-  color: #15803d;
+  color: #26734d;
+  background-color: #edf9f1;
+  border: 1px solid #ccebd6;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .cadastro-boletos {
-    padding: 16px;
+    padding: 24px 16px;
     align-items: flex-start;
   }
 
   .boleto-card {
-    padding: 22px;
+    padding: 25px 20px;
   }
 
   .boleto-titulo {

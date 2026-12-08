@@ -1,5 +1,20 @@
+
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
+
+import "../home/home.css";
 import "./CadastroVendas.css";
+
+const menu = [
+  { titulo: "Visão geral", rota: "/Home", icone: "⌂" },
+  { titulo: "Clientes", rota: "/CadastroCliente", icone: "♙" },
+  { titulo: "Produtos", rota: "/CadastroProduto", icone: "▣" },
+  { titulo: "Vendas", rota: "/CadastroVendas", icone: "↗" },
+  { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
+  { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
+  { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
+  { titulo: "Administradores", rota: "/CadastroAdministrador", icone: "♧" },
+];
 
 function CadastroVendas() {
   const [form, setForm] = useState({
@@ -19,6 +34,9 @@ function CadastroVendas() {
       ...prev,
       [name]: value,
     }));
+
+    setMensagem("");
+    setErro("");
   }
 
   async function handleSubmit(event) {
@@ -55,69 +73,160 @@ function CadastroVendas() {
         id_cliente: "",
       });
     } catch (error) {
-      setErro(error.message);
+      setErro(error.message || "Não foi possível cadastrar a venda.");
     } finally {
       setCarregando(false);
     }
   }
 
   return (
-    <div className="cadastro-page">
-      <div className="cadastro-card">
-        <h1>Cadastrar venda</h1>
+    <div className="dashboard vendas-dashboard">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-symbol">T</div>
+          <span>TecService</span>
+        </div>
 
-        <p>
-          Preencha os dados para registrar uma nova venda no sistema.
-        </p>
+        <span className="menu-label">MENU PRINCIPAL</span>
 
-        <form onSubmit={handleSubmit} className="cadastro-form">
-          <label>
-            Data da venda
-            <input
-              type="date"
-              name="data_venda"
-              value={form.data_venda}
-              onChange={handleChange}
-              required
-            />
-          </label>
+        <nav className="sidebar-menu">
+          {menu.map((item) => (
+            <Link
+              key={item.rota}
+              to={item.rota}
+              className={`menu-item ${
+                item.rota === "/CadastroVendas" ? "active" : ""
+              }`}
+            >
+              <span className="menu-icon">{item.icone}</span>
+              <span>{item.titulo}</span>
+            </Link>
+          ))}
+        </nav>
 
-          <label>
-            Valor total (R$)
-            <input
-              type="number"
-              name="valor_total"
-              value={form.valor_total}
-              onChange={handleChange}
-              placeholder="Ex.: 250.00"
-              min="0"
-              step="0.01"
-              required
-            />
-          </label>
+        <div className="sidebar-bottom">
+          <div className="sidebar-profile">
+            <div className="profile-avatar">A</div>
+            <div>
+              <strong>Administrador</strong>
+              <span>Gestor do sistema</span>
+            </div>
+          </div>
+        </div>
+      </aside>
 
-          <label>
-            ID do cliente
-            <input
-              type="number"
-              name="id_cliente"
-              value={form.id_cliente}
-              onChange={handleChange}
-              placeholder="Digite o ID do cliente"
-              min="1"
-              step="1"
-              required
-            />
-          </label>
+      <main className="dashboard-main vendas-main">
+        <header className="topbar">
+          <div className="breadcrumb">
+            <span>Painel</span>
+            <span className="breadcrumb-separator">/</span>
+            <strong>Vendas</strong>
+          </div>
 
-          <button type="submit" disabled={carregando}>
-            {carregando ? "Cadastrando..." : "Cadastrar venda"}
-          </button>
-        </form>
+          <div className="topbar-right">
+            <span className="status-dot"></span>
+            <span>Sistema online</span>
+            <div className="topbar-avatar">A</div>
+          </div>
+        </header>
 
-        {mensagem && <p className="sucesso">{mensagem}</p>}
-        {erro && <p className="erro">{erro}</p>}
-      </div>
+        <main className="venda-page">
+          <section className="venda-card">
+            <header className="venda-header">
+              <span className="venda-etiqueta">
+                TECSERVICE • COMERCIAL
+              </span>
+              <h1>Registrar venda</h1>
+              <p>
+                Preencha as informações abaixo para registrar uma nova venda
+                no sistema.
+              </p>
+            </header>
+
+            <form onSubmit={handleSubmit} className="venda-form">
+              <div className="venda-campos">
+                <label className="venda-campo">
+                  <span>Data da venda</span>
+                  <input
+                    type="date"
+                    name="data_venda"
+                    value={form.data_venda}
+                    onChange={handleChange}
+                    required
+                  />
+                </label>
+
+                <label className="venda-campo">
+                  <span>ID do cliente</span>
+                  <input
+                    type="number"
+                    name="id_cliente"
+                    value={form.id_cliente}
+                    onChange={handleChange}
+                    placeholder="Digite o ID do cliente"
+                    min="1"
+                    step="1"
+                    required
+                  />
+                  <small>Informe o identificador do cliente cadastrado.</small>
+                </label>
+
+                <label className="venda-campo venda-valor">
+                  <span>Valor total da venda</span>
+                  <div className="venda-input-prefixo">
+                    <span>R$</span>
+                    <input
+                      type="number"
+                      name="valor_total"
+                      value={form.valor_total}
+                      onChange={handleChange}
+                      placeholder="0,00"
+                      min="0"
+                      step="0.01"
+                      required
+                    />
+                  </div>
+                </label>
+              </div>
+
+              <div className="venda-resumo">
+                <div className="venda-resumo-icone">
+                  <span>R$</span>
+                </div>
+
+                <div>
+                  <span>Valor informado</span>
+                  <strong>
+                    {Number(form.valor_total || 0).toLocaleString("pt-BR", {
+                      style: "currency",
+                      currency: "BRL",
+                    })}
+                  </strong>
+                </div>
+              </div>
+
+              <div className="venda-acoes">
+                <button type="submit" disabled={carregando}>
+                  {carregando ? "Registrando..." : "Registrar venda"}
+                  {!carregando && <span aria-hidden="true"> →</span>}
+                </button>
+              </div>
+            </form>
+
+            {mensagem && (
+              <p className="venda-feedback sucesso" role="status">
+                {mensagem}
+              </p>
+            )}
+
+            {erro && (
+              <p className="venda-feedback erro" role="alert">
+                {erro}
+              </p>
+            )}
+          </section>
+        </main>
+      </main>
     </div>
   );
 }

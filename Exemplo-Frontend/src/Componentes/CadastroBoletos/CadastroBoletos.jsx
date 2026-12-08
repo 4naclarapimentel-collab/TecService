@@ -1,8 +1,10 @@
+
 import { useEffect, useState } from "react";
 import "./CadastroBoletos.css";
 
 export default function CadastroBoletos() {
   const [clientes, setClientes] = useState([]);
+
   const [formulario, setFormulario] = useState({
     valor: "",
     vencimento: "",
@@ -43,6 +45,19 @@ export default function CadastroBoletos() {
       ...anterior,
       [name]: value,
     }));
+  }
+
+  // Limpar formulário
+  function limparFormulario() {
+    setFormulario({
+      valor: "",
+      vencimento: "",
+      status: "Pendente",
+      id_cliente: "",
+    });
+
+    setMensagem("");
+    setErro(false);
   }
 
   // Cadastrar boleto
@@ -115,15 +130,28 @@ export default function CadastroBoletos() {
   return (
     <main className="cadastro-boletos">
       <section className="boleto-card">
-        <h1 className="boleto-titulo">Cadastro de Boletos</h1>
 
-        <p className="boleto-subtitulo">
-          Preencha os dados para registrar um novo boleto.
-        </p>
+        <div className="boleto-cabecalho">
+          <span className="boleto-etiqueta">
+            FINANCEIRO
+          </span>
+
+          <h1 className="boleto-titulo">
+            Cadastro de Boletos
+          </h1>
+
+          <p className="boleto-subtitulo">
+            Preencha os dados abaixo para registrar um novo boleto.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit}>
+
           <div className="boleto-campo">
-            <label htmlFor="valor">Valor (R$)</label>
+            <label htmlFor="valor">
+              Valor do boleto (R$)
+            </label>
+
             <input
               id="valor"
               name="valor"
@@ -138,7 +166,10 @@ export default function CadastroBoletos() {
           </div>
 
           <div className="boleto-campo">
-            <label htmlFor="vencimento">Data de vencimento</label>
+            <label htmlFor="vencimento">
+              Data de vencimento
+            </label>
+
             <input
               id="vencimento"
               name="vencimento"
@@ -150,7 +181,10 @@ export default function CadastroBoletos() {
           </div>
 
           <div className="boleto-campo">
-            <label htmlFor="status">Status do boleto</label>
+            <label htmlFor="status">
+              Status do boleto
+            </label>
+
             <select
               id="status"
               name="status"
@@ -166,7 +200,10 @@ export default function CadastroBoletos() {
           </div>
 
           <div className="boleto-campo">
-            <label htmlFor="id_cliente">Cliente</label>
+            <label htmlFor="id_cliente">
+              Cliente
+            </label>
+
             <select
               id="id_cliente"
               name="id_cliente"
@@ -174,7 +211,9 @@ export default function CadastroBoletos() {
               onChange={handleChange}
               required
             >
-              <option value="">Selecione um cliente</option>
+              <option value="">
+                Selecione um cliente
+              </option>
 
               {clientes.map((cliente) => (
                 <option
@@ -200,13 +239,25 @@ export default function CadastroBoletos() {
             </p>
           )}
 
-          <button
-            className="boleto-botao"
-            type="submit"
-            disabled={carregando}
-          >
-            {carregando ? "Cadastrando..." : "Cadastrar Boleto"}
-          </button>
+          <div className="boleto-acoes">
+            <button
+              className="boleto-botao-limpar"
+              type="button"
+              onClick={limparFormulario}
+              disabled={carregando}
+            >
+              Limpar
+            </button>
+
+            <button
+              className="boleto-botao"
+              type="submit"
+              disabled={carregando}
+            >
+              {carregando ? "Cadastrando..." : "Cadastrar Boleto"}
+            </button>
+          </div>
+
         </form>
       </section>
     </main>

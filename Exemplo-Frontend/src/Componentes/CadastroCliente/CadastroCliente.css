@@ -1,23 +1,30 @@
 
 /* CADASTRO DE CLIENTES - TECSERVICE */
 
+/* ESTRUTURA PRINCIPAL */
+
 .cliente-dashboard {
+  display: flex;
   min-height: 100vh;
+  width: 100%;
   background: #f7f6fb;
   color: #29243a;
+  font-family: 'DM Sans', sans-serif;
 }
 
-/* ÁREA PRINCIPAL */
-
-.cliente-dashboard .dashboard-main {
+.cliente-main {
   flex: 1;
   min-width: 0;
-  padding: 30px 38px;
+  padding: 25px 38px;
+  box-sizing: border-box;
 }
 
 /* CABEÇALHO */
 
 .cliente-main .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 27px;
 }
 
@@ -27,9 +34,10 @@
 }
 
 .cliente-main .topbar h1 {
+  margin: 8px 0 0;
   color: #29243a;
   font-size: 25px;
-  margin-top: 9px;
+  font-weight: 700;
 }
 
 /* BANNER */
@@ -40,14 +48,13 @@
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
-
-  min-height: 190px;
+  min-height: 175px;
   padding: 30px 32px;
   margin-bottom: 25px;
-
   border-radius: 15px;
   background: linear-gradient(110deg, #301052, #57218c);
-  color: white;
+  color: #ffffff;
+  box-sizing: border-box;
 }
 
 .cliente-banner-tag {
@@ -58,7 +65,7 @@
 }
 
 .cliente-banner h2 {
-  margin: 15px 0 8px;
+  margin: 14px 0 8px;
   font-size: 24px;
 }
 
@@ -72,9 +79,8 @@
 
 .cliente-banner-symbol {
   position: absolute;
-  right: 65px;
-  top: 5px;
-
+  right: 55px;
+  top: 0;
   color: rgba(255, 255, 255, 0.08);
   font-size: 145px;
   font-weight: 800;
@@ -88,12 +94,16 @@
   gap: 20px;
 }
 
+/* CARTÕES */
+
 .cliente-form-card {
+  width: 100%;
   padding: 25px;
   background: #ffffff;
   border: 1px solid #eeeaf3;
   border-radius: 13px;
   box-shadow: 0 3px 12px rgba(48, 16, 82, 0.025);
+  box-sizing: border-box;
 }
 
 /* TÍTULOS DAS SEÇÕES */
@@ -102,10 +112,8 @@
   display: flex;
   align-items: center;
   gap: 13px;
-
   padding-bottom: 18px;
   margin-bottom: 23px;
-
   border-bottom: 1px solid #eeeaf3;
 }
 
@@ -113,14 +121,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 43px;
   height: 43px;
-
+  flex-shrink: 0;
   border-radius: 11px;
   background: #eee5f8;
   color: #4c1686;
-
   font-size: 21px;
 }
 
@@ -148,7 +154,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-
+  min-width: 0;
   color: #494258;
   font-size: 12px;
   font-weight: 600;
@@ -163,14 +169,13 @@
   width: 100%;
   height: 44px;
   padding: 0 13px;
-
+  box-sizing: border-box;
   border: 1px solid #e5dfed;
   border-radius: 8px;
-
   background: #ffffff;
   color: #29243a;
   font-size: 12px;
-
+  font-weight: 400;
   outline: none;
   transition: 0.2s;
 }
@@ -196,11 +201,9 @@
 .cliente-actions button {
   min-height: 44px;
   padding: 0 21px;
-
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
-
   cursor: pointer;
   transition: 0.2s;
 }
@@ -254,7 +257,7 @@
 
 /* RODAPÉ */
 
-.cliente-dashboard .dashboard-footer {
+.cliente-main .dashboard-footer {
   padding: 25px 0 5px;
   text-align: center;
   color: #a39cad;
@@ -264,7 +267,7 @@
 /* RESPONSIVIDADE */
 
 @media (max-width: 1000px) {
-  .cliente-dashboard .dashboard-main {
+  .cliente-main {
     padding: 25px 22px;
   }
 
@@ -278,12 +281,7 @@
     flex-direction: column;
   }
 
-  .cliente-dashboard .sidebar {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .cliente-dashboard .dashboard-main {
+  .cliente-main {
     width: 100%;
     padding: 22px 17px;
   }
