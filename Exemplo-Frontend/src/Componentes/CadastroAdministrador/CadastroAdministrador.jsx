@@ -1,6 +1,5 @@
-
+import { API_URL, authHeaders } from "../../api";
 import React, { useState } from "react";
-import { authHeaders } from "../../api";
 import { Link } from "react-router-dom";
 import "./CadastroAdministrador.css";
 
@@ -61,7 +60,7 @@ function CadastroAdministrador() {
     try {
       const { confirmarSenha, ...dadosAdministrador } = form;
 
-      const response = await fetch("http://localhost:3000/usuarios", {
+      const response = await fetch(`${API_URL}/usuarios`, {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify(dadosAdministrador),

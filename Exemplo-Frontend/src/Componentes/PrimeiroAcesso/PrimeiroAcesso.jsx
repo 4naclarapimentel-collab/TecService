@@ -1,4 +1,4 @@
-
+import { API_URL } from "../../api";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -55,7 +55,7 @@ function PrimeiroAcesso() {
       const { confirmarSenha, ...dados } = form;
 
       const response = await fetch(
-        "http://localhost:3000/primeiro-acesso",
+       `${API_URL}/primeiro-acesso`,
         {
           method: "POST",
           headers: {

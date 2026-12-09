@@ -1,6 +1,7 @@
 import express from 'express';
-import cors from 'cors'; // <-- 1. Importado aqui
+import cors from 'cors';
 import dotenv from 'dotenv';
+import os from 'os';
 import { routes } from './routes';
 
 dotenv.config();
@@ -10,12 +11,27 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 
-app.use(cors()); // <-- 2. Ativado aqui (libera o frontend para fazer requisições)
+app.use(cors());
 app.use(express.json());
 app.use(routes);
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
+function getLocalIP() {
+  const nets = os.networkInterfaces();
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        return net.address;
+      }
+    }
+  }
+  return 'localhost';
+}
+
+app.listen(PORT, HOST, () => {
+  console.log(`Servidor rodando em:`);
+  console.log(`  Local:   http://localhost:${PORT}`);
+  console.log(`  Network: http://${getLocalIP()}:${PORT}`);
 });

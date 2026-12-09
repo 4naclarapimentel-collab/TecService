@@ -1,5 +1,6 @@
-// Utilitários para falar com o backend
-export const API_URL = "http://localhost:3000";
+// Usa VITE_API_URL (se definido no .env) ou automaticamente o IP/host atual na porta 3000
+const host = typeof window !== "undefined" ? window.location.hostname : "localhost";
+export const API_URL = import.meta.env.VITE_API_URL || `http://${host}:3000`;
 
 // Cabeçalhos com o token do usuário logado
 export function authHeaders() {
