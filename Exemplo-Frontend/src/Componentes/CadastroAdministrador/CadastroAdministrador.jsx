@@ -1,19 +1,8 @@
-import { authHeaders } from "../../api";
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import "../home/home.css";
-import "./CadastroAdministrador.css";
 
-const menu = [
-  { titulo: "Visão geral", rota: "/Home", icone: "⌂" },
-  { titulo: "Clientes", rota: "/CadastroCliente", icone: "♙" },
-  { titulo: "Produtos", rota: "/CadastroProduto", icone: "▣" },
-  { titulo: "Vendas", rota: "/CadastroVendas", icone: "↗" },
-  { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
-  { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
-  { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
-];
+import React, { useState } from "react";
+import { authHeaders } from "../../api";
+import { Link } from "react-router-dom";
+import "./CadastroAdministrador.css";
 
 function CadastroAdministrador() {
   const formularioInicial = {
@@ -30,6 +19,8 @@ function CadastroAdministrador() {
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -60,6 +51,11 @@ function CadastroAdministrador() {
       return;
     }
 
+    if (form.senha.length < 6) {
+      setErro("A senha precisa ter pelo menos 6 caracteres.");
+      return;
+    }
+
     setCarregando(true);
 
     try {
@@ -74,101 +70,94 @@ function CadastroAdministrador() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Erro ao cadastrar administrador.");
+        throw new Error(
+          data.error || "Erro ao cadastrar administrador."
+        );
       }
 
       setMensagem("Administrador cadastrado com sucesso!");
       setForm(formularioInicial);
+
     } catch (error) {
-      setErro(error.message || "Não foi possível cadastrar o administrador.");
+      setErro(
+        error.message || "Não foi possível cadastrar o administrador."
+      );
     } finally {
       setCarregando(false);
     }
   }
 
   return (
-    <div className="dashboard administrador-dashboard">
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-symbol">T</div>
-          <span>TecService</span>
-        </div>
+    <main className="admin-page">
 
-        <span className="menu-label">MENU PRINCIPAL</span>
+      <section className="admin-shell">
 
-        <nav className="sidebar-menu">
-          {menu.map((item) => (
-            <Link
-              key={item.rota}
-              to={item.rota}
-              className={`menu-item ${
-                item.rota === "/CadastroAdministrador" ? "active" : ""
-              }`}
-            >
-              <span className="menu-icon">{item.icone}</span>
-              <span>{item.titulo}</span>
-            </Link>
-          ))}
-        </nav>
+        {/* PAINEL INSTITUCIONAL */}
 
-        <div className="sidebar-bottom">
-          <div className="sidebar-profile">
-            <div className="profile-avatar">A</div>
-            <div>
-              <strong>Administrador</strong>
-              <span>Gestor do sistema</span>
+        <aside className="admin-presentation">
+
+          <div className="admin-presentation-content">
+
+            <span className="admin-overline">
+              TECSERVICE · SISTEMAS & SOLUÇÕES
+            </span>
+
+            <h1>
+              Gestão inteligente,
+              <br />
+              feita para conectar.
+            </h1>
+
+            <p>
+              Organize sua equipe, gerencie acessos e
+              mantenha sua empresa sempre em boas mãos.
+            </p>
+
+            <div className="admin-decoration-line">
+              <span />
             </div>
-          </div>
-        </div>
-      </aside>
 
-      <main className="dashboard-main administrador-main">
-        <header className="topbar">
-          <div className="breadcrumb">
-            <span>Painel</span>
-            <span className="breadcrumb-separator">/</span>
-            <strong>Administradores</strong>
           </div>
 
-          <div className="topbar-right">
-            <span className="status-dot"></span>
-            <span>Sistema online</span>
-            <div className="topbar-avatar">A</div>
-          </div>
-        </header>
+          <div className="admin-abstract-shape admin-shape-one" />
+          <div className="admin-abstract-shape admin-shape-two" />
+          <div className="admin-abstract-shape admin-shape-three" />
 
-        <div className="administrador-content">
-          <section className="administrador-banner">
-            <div className="administrador-banner-content">
-              <span className="administrador-eyebrow">
-                GESTÃO DE USUÁRIOS
-              </span>
-              <h1>Novo administrador</h1>
+          <div className="admin-presentation-footer">
+            TECNOLOGIA · GESTÃO · CONFIANÇA
+          </div>
+
+        </aside>
+
+        {/* PAINEL DO FORMULÁRIO */}
+
+        <section className="admin-form-panel">
+
+          <div className="admin-form-content">
+
+            <img
+              src="/logo-tecservice.jpeg-removebg-preview.png"
+              alt="TecService - Sistemas e Soluções"
+              className="admin-logo"
+            />
+
+            <header className="admin-heading">
+              <h2>Criar conta administrativa</h2>
               <p>
-                Cadastre e organize os usuários responsáveis pelo sistema.
+                Preencha os dados para cadastrar um novo usuário.
               </p>
-            </div>
-
-            <span className="administrador-banner-decoration">A</span>
-          </section>
-
-          <section className="administrador-form-card">
-            <div className="administrador-section-heading">
-              <div className="administrador-section-icon">♧</div>
-
-              <div>
-                <h2>Informações do administrador</h2>
-                <p>Preencha os dados abaixo para realizar o cadastro.</p>
-              </div>
-            </div>
+            </header>
 
             <form
-              className="administrador-form"
+              className="admin-form"
               onSubmit={handleSubmit}
             >
-              <div className="administrador-fields-grid">
-                <label className="administrador-field">
+
+              <div className="admin-fields">
+
+                <label className="admin-field admin-field-full">
                   <span>Nome completo</span>
+
                   <input
                     type="text"
                     name="nome"
@@ -180,23 +169,31 @@ function CadastroAdministrador() {
                   />
                 </label>
 
-                <label className="administrador-field">
-                  <span>Perfil</span>
+                <label className="admin-field">
+                  <span>Perfil de acesso</span>
+
                   <select
                     name="perfil"
                     value={form.perfil}
                     onChange={handleChange}
                     required
                   >
-                    <option value="">Selecione o perfil</option>
-                    <option value="PROPRIETARIO">Proprietário</option>
-                    <option value="FUNCIONARIO">Funcionário</option>
-                    <option value="CLIENTE">Cliente</option>
+                    <option value="">Selecione</option>
+                    <option value="PROPRIETARIO">
+                      Proprietário
+                    </option>
+                    <option value="FUNCIONARIO">
+                      Funcionário
+                    </option>
+                    <option value="CLIENTE">
+                      Cliente
+                    </option>
                   </select>
                 </label>
 
-                <label className="administrador-field">
+                <label className="admin-field">
                   <span>CPF</span>
+
                   <input
                     type="text"
                     name="cpf"
@@ -208,97 +205,122 @@ function CadastroAdministrador() {
                   />
                 </label>
 
-                <label className="administrador-field">
+                <label className="admin-field">
                   <span>Telefone</span>
+
                   <input
                     type="tel"
                     name="telefone"
                     value={form.telefone}
                     onChange={handleChange}
-                    placeholder="Digite o telefone"
+                    placeholder="(00) 00000-0000"
                     maxLength="20"
                     required
                   />
                 </label>
 
-                <label className="administrador-field administrador-field-full">
+                <label className="admin-field">
                   <span>E-mail</span>
+
                   <input
                     type="email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="Digite o endereço de e-mail"
+                    placeholder="Digite seu e-mail"
                     maxLength="100"
                     required
                   />
                 </label>
 
-                <label className="administrador-field">
+                <label className="admin-field">
                   <span>Senha</span>
-                  <input
-                    type="password"
-                    name="senha"
-                    value={form.senha}
-                    onChange={handleChange}
-                    placeholder="Digite a senha"
-                    maxLength="255"
-                    required
-                  />
+
+                  <div className="admin-password">
+                    <input
+                      type={mostrarSenha ? "text" : "password"}
+                      name="senha"
+                      value={form.senha}
+                      onChange={handleChange}
+                      placeholder="Mínimo de 6 caracteres"
+                      maxLength="255"
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => setMostrarSenha(!mostrarSenha)}
+                      aria-label="Alternar visibilidade da senha"
+                    >
+                      {mostrarSenha ? "Ocultar" : "Mostrar"}
+                    </button>
+                  </div>
                 </label>
 
-                <label className="administrador-field">
+                <label className="admin-field">
                   <span>Confirmar senha</span>
-                  <input
-                    type="password"
-                    name="confirmarSenha"
-                    value={form.confirmarSenha}
-                    onChange={handleChange}
-                    placeholder="Digite a senha novamente"
-                    required
-                  />
+
+                  <div className="admin-password">
+                    <input
+                      type={mostrarConfirmacao ? "text" : "password"}
+                      name="confirmarSenha"
+                      value={form.confirmarSenha}
+                      onChange={handleChange}
+                      placeholder="Repita sua senha"
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMostrarConfirmacao(!mostrarConfirmacao)
+                      }
+                      aria-label="Alternar visibilidade da confirmação"
+                    >
+                      {mostrarConfirmacao ? "Ocultar" : "Mostrar"}
+                    </button>
+                  </div>
                 </label>
+
               </div>
 
               {mensagem && (
-                <div className="administrador-message administrador-success">
+                <div className="admin-feedback admin-success">
                   {mensagem}
                 </div>
               )}
 
               {erro && (
-                <div className="administrador-message administrador-error">
+                <div className="admin-feedback admin-error">
                   {erro}
                 </div>
               )}
 
-              <div className="administrador-actions">
-                <button
-                  type="button"
-                  className="administrador-btn-clear"
-                  onClick={limparFormulario}
-                  disabled={carregando}
-                >
-                  Limpar campos
-                </button>
+              <button
+                type="submit"
+                className="admin-submit"
+                disabled={carregando}
+              >
+                {carregando
+                  ? "Cadastrando..."
+                  : "Cadastrar administrador"}
+                {!carregando && <span>→</span>}
+              </button>
 
-                <button
-                  type="submit"
-                  className="administrador-btn-save"
-                  disabled={carregando}
-                >
-                  {carregando ? "Cadastrando..." : "Cadastrar administrador"}
-                </button>
-              </div>
             </form>
-          </section>
 
-          <footer className="administrador-footer">
-            TecService · Sistema de gestão
-          </footer>
-        </div>
-      </main>
-    </div>
+            <p className="admin-back">
+              Já possui acesso?
+              <Link to="/"> Voltar para o login</Link>
+            </p>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </main>
   );
 }
 

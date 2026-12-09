@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import "../Login/login.css";
 import "./PrimeiroAcesso.css";
 
 const formularioInicial = {
@@ -13,35 +13,22 @@ const formularioInicial = {
   confirmarSenha: "",
 };
 
-// PRIMEIRO ACESSO: cria o proprietário (dono) do sistema.
-// Só funciona enquanto não existe nenhum usuário cadastrado.
 function PrimeiroAcesso() {
   const [form, setForm] = useState(formularioInicial);
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
-  const [liberado, setLiberado] = useState(null);
 
   const navigate = useNavigate();
-
-  // Se o sistema já foi configurado, volta para o login
-  useEffect(() => {
-    fetch("http://localhost:3000/setup-status")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.precisaConfigurar) {
-          setLiberado(true);
-        } else {
-          navigate("/", { replace: true });
-        }
-      })
-      .catch(() => setLiberado(false));
-  }, [navigate]);
 
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
     setMensagem("");
     setErro("");
   }
@@ -49,179 +36,260 @@ function PrimeiroAcesso() {
   async function handleSubmit(event) {
     event.preventDefault();
 
+    setMensagem("");
+    setErro("");
+
+    if (form.senha.length < 6) {
+      setErro("A senha precisa ter pelo menos 6 caracteres.");
+      return;
+    }
+
     if (form.senha !== form.confirmarSenha) {
       setErro("As senhas não coincidem. Verifique e tente novamente.");
       return;
     }
 
     setCarregando(true);
-    setMensagem("");
-    setErro("");
 
     try {
       const { confirmarSenha, ...dados } = form;
 
-      const response = await fetch("http://localhost:3000/primeiro-acesso", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(dados),
-      });
+      const response = await fetch(
+        "http://localhost:3000/primeiro-acesso",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(dados),
+        }
+      );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Erro ao realizar o cadastro.");
+        throw new Error(
+          data.error || "Erro ao realizar o cadastro."
+        );
       }
 
-      setMensagem("Cadastro realizado! Redirecionando para o login...");
+      setMensagem(
+        "Administrador cadastrado com sucesso! Redirecionando para o login..."
+      );
+
       setForm(formularioInicial);
-      setTimeout(() => navigate("/"), 1800);
+
+      setTimeout(() => navigate("/"), 1500);
+
     } catch (error) {
-      setErro(error.message || "Não foi possível conectar ao servidor.");
+      setErro(
+        error.message || "Não foi possível conectar ao servidor."
+      );
     } finally {
       setCarregando(false);
     }
   }
 
-  if (liberado === false) {
-    return (
-      <main className="login-page">
-        <section className="cadastro-shell">
-          <div className="erro-message" role="alert">
-            Não foi possível conectar ao servidor.
-          </div>
-          <p className="register-link">
-            <Link to="/" className="cadastro-voltar">
-              Voltar para o login
-            </Link>
-          </p>
-        </section>
-      </main>
-    );
-  }
-
-  if (liberado === null) return null;
-
   return (
-    <main className="login-page">
-      <section className="cadastro-shell">
-        <img
-          src="/logo-tecservice.jpeg-removebg-preview.png"
-          alt="TecService - Sistemas e Soluções"
-          className="login-logo"
-        />
+    <main className="primeiro-acesso-page">
 
-        <header className="login-heading">
-          <h2>Primeiro acesso</h2>
-          <p>Crie a conta do proprietário para começar a usar o sistema</p>
-        </header>
+      <section className="primeiro-acesso-shell">
 
-        <form className="login-form" onSubmit={handleSubmit}>
-          {erro && (
-            <div className="erro-message" role="alert">
-              {erro}
-            </div>
-          )}
-          {mensagem && (
-            <div className="cadastro-sucesso" role="status">
-              ✓ {mensagem}
-            </div>
-          )}
+        {/* PAINEL INSTITUCIONAL */}
 
-          <div className="cadastro-grid">
-            <label className="login-input cadastro-full">
-              <input
-                type="text"
-                name="nome"
-                value={form.nome}
-                onChange={handleChange}
-                placeholder="Nome completo"
-                aria-label="Nome completo"
-                maxLength="100"
-                required
-              />
-            </label>
+        <aside className="primeiro-acesso-presentation">
 
-            <label className="login-input">
-              <input
-                type="text"
-                name="cpf"
-                value={form.cpf}
-                onChange={handleChange}
-                placeholder="CPF"
-                aria-label="CPF"
-                maxLength="14"
-                required
-              />
-            </label>
+          <div className="primeiro-acesso-decoration decoration-one" />
+          <div className="primeiro-acesso-decoration decoration-two" />
+          <div className="primeiro-acesso-decoration decoration-three" />
 
-            <label className="login-input">
-              <input
-                type="tel"
-                name="telefone"
-                value={form.telefone}
-                onChange={handleChange}
-                placeholder="Telefone"
-                aria-label="Telefone"
-                maxLength="20"
-                required
-              />
-            </label>
-
-            <label className="login-input cadastro-full">
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder="E-mail"
-                aria-label="E-mail"
-                autoComplete="email"
-                maxLength="100"
-                required
-              />
-            </label>
-
-            <label className="login-input">
-              <input
-                type="password"
-                name="senha"
-                value={form.senha}
-                onChange={handleChange}
-                placeholder="Senha"
-                aria-label="Senha"
-                autoComplete="new-password"
-                minLength="6"
-                required
-              />
-            </label>
-
-            <label className="login-input">
-              <input
-                type="password"
-                name="confirmarSenha"
-                value={form.confirmarSenha}
-                onChange={handleChange}
-                placeholder="Confirmar senha"
-                aria-label="Confirmar senha"
-                autoComplete="new-password"
-                required
-              />
-            </label>
+          <div className="primeiro-acesso-brand">
+            <span className="brand-mini">TECSERVICE</span>
+            <span className="brand-line" />
           </div>
 
-          <button className="btn-login" type="submit" disabled={carregando}>
-            {carregando ? "Cadastrando..." : "Criar conta"}
-          </button>
-        </form>
+          <div className="primeiro-acesso-copy">
+            <span className="presentation-eyebrow">
+              SISTEMAS & SOLUÇÕES
+            </span>
 
-        <p className="register-link">
-          Já tem conta?
-          <Link to="/" className="cadastro-voltar">
-            Voltar para o login
-          </Link>
-        </p>
+            <h1>
+              Gestão inteligente.
+              <br />
+              Segurança em
+              <br />
+              cada conexão.
+            </h1>
+
+            <p>
+              Um ambiente desenvolvido para facilitar
+              a gestão, fortalecer a organização e
+              conectar soluções.
+            </p>
+          </div>
+
+          <div className="presentation-footer">
+            <span />
+            <p>TECNOLOGIA QUE TRANSFORMA</p>
+          </div>
+
+        </aside>
+
+        {/* PAINEL DE CADASTRO */}
+
+        <section className="primeiro-acesso-panel">
+
+          <div className="primeiro-acesso-form-container">
+
+            <img
+              src="/logo-tecservice.jpeg-removebg-preview.png"
+              alt="TecService - Sistemas e Soluções"
+              className="primeiro-acesso-logo"
+            />
+
+            <header className="primeiro-acesso-heading">
+              <span className="form-eyebrow">
+                PRIMEIRO ACESSO
+              </span>
+
+              <h2>Cadastro de administrador</h2>
+
+              <p>
+                Crie sua conta para gerenciar o sistema.
+              </p>
+            </header>
+
+            <form
+              className="primeiro-acesso-form"
+              onSubmit={handleSubmit}
+            >
+
+              {erro && (
+                <div className="primeiro-acesso-error" role="alert">
+                  {erro}
+                </div>
+              )}
+
+              {mensagem && (
+                <div className="primeiro-acesso-success" role="status">
+                  {mensagem}
+                </div>
+              )}
+
+              <div className="primeiro-acesso-fields">
+
+                <label className="primeiro-acesso-field field-full">
+                  <span>Nome completo</span>
+                  <input
+                    type="text"
+                    name="nome"
+                    value={form.nome}
+                    onChange={handleChange}
+                    placeholder="Digite seu nome completo"
+                    maxLength="100"
+                    autoComplete="name"
+                    required
+                  />
+                </label>
+
+                <label className="primeiro-acesso-field">
+                  <span>CPF</span>
+                  <input
+                    type="text"
+                    name="cpf"
+                    value={form.cpf}
+                    onChange={handleChange}
+                    placeholder="000.000.000-00"
+                    maxLength="14"
+                    required
+                  />
+                </label>
+
+                <label className="primeiro-acesso-field">
+                  <span>Telefone</span>
+                  <input
+                    type="tel"
+                    name="telefone"
+                    value={form.telefone}
+                    onChange={handleChange}
+                    placeholder="(00) 00000-0000"
+                    maxLength="20"
+                    autoComplete="tel"
+                    required
+                  />
+                </label>
+
+                <label className="primeiro-acesso-field field-full">
+                  <span>E-mail</span>
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="Digite seu e-mail"
+                    maxLength="100"
+                    autoComplete="email"
+                    required
+                  />
+                </label>
+
+                <label className="primeiro-acesso-field">
+                  <span>Senha</span>
+                  <input
+                    type="password"
+                    name="senha"
+                    value={form.senha}
+                    onChange={handleChange}
+                    placeholder="Mínimo de 6 caracteres"
+                    minLength="6"
+                    autoComplete="new-password"
+                    required
+                  />
+                </label>
+
+                <label className="primeiro-acesso-field">
+                  <span>Confirmar senha</span>
+                  <input
+                    type="password"
+                    name="confirmarSenha"
+                    value={form.confirmarSenha}
+                    onChange={handleChange}
+                    placeholder="Repita sua senha"
+                    autoComplete="new-password"
+                    required
+                  />
+                </label>
+
+              </div>
+
+              <button
+                type="submit"
+                className="primeiro-acesso-button"
+                disabled={carregando}
+              >
+                {carregando
+                  ? "Cadastrando..."
+                  : "Cadastrar administrador"}
+
+                {!carregando && <span>→</span>}
+              </button>
+
+            </form>
+
+            <div className="primeiro-acesso-login">
+              <span>Já possui uma conta?</span>
+
+              <Link to="/">
+                Voltar para o login
+              </Link>
+            </div>
+
+          </div>
+
+        </section>
+
       </section>
+
     </main>
   );
 }

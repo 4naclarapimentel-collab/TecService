@@ -1,19 +1,8 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./login.css";
 
-// MARCA ILUSTRATIVA DO NOTEBOOK
-// MARCA NO NOTEBOOK
-function BrandMark() {
-  return (
-    <div className="brand">
-      <div className="brand-name">TecService</div>
-      <div className="brand-caption">SISTEMAS &amp; SOLUÇÕES</div>
-    </div>
-  );
-}
-// ÍCONE DE E-MAIL
 function MailIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -23,7 +12,6 @@ function MailIcon() {
   );
 }
 
-// ÍCONE DE SENHA
 function LockIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -33,7 +21,6 @@ function LockIcon() {
   );
 }
 
-// ÍCONE MOSTRAR/OCULTAR SENHA
 function EyeIcon({ hidden }) {
   return hidden ? (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -48,60 +35,6 @@ function EyeIcon({ hidden }) {
   );
 }
 
-// ILUSTRAÇÃO DO PAINEL ESQUERDO
-function ManagementIllustration() {
-  return (
-    <div className="management-art" aria-hidden="true">
-      <div className="art-orbit orbit-one" />
-      <div className="art-orbit orbit-two" />
-
-      <div className="check-card">
-        <span className="clip" />
-        <i>✓</i>
-        <i>✓</i>
-        <i>✓</i>
-        <b />
-        <b />
-        <b />
-      </div>
-
-      <div className="chart">
-        <span />
-        <span />
-        <span />
-        <span />
-        <div className="chart-arrow">↗</div>
-      </div>
-
-      <div className="calendar-card">
-        <div className="calendar-top" />
-        <div className="calendar-grid">
-          {Array.from({ length: 9 }, (_, i) => (
-            <i key={i} />
-          ))}
-        </div>
-      </div>
-
-      <div className="plant">
-        <span />
-        <span />
-        <span />
-        <div />
-      </div>
-
-      <div className="laptop">
-        <div className="laptop-screen">
-          <BrandMark />
-        </div>
-        <div className="laptop-base" />
-      </div>
-
-      <div className="art-floor" />
-    </div>
-  );
-}
-
-// TELA DE LOGIN
 export function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -109,20 +42,8 @@ export function Login() {
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
 
-  const [primeiroAcesso, setPrimeiroAcesso] = useState(false);
-
   const navigate = useNavigate();
 
-  // Só mostra o "primeiro acesso" enquanto não existe nenhum usuário no sistema
-  useEffect(() => {
-    fetch("http://localhost:3000/setup-status")
-      .then((r) => r.json())
-      .then((d) => setPrimeiroAcesso(Boolean(d.precisaConfigurar)))
-      .catch(() => setPrimeiroAcesso(false));
-  }, []);
-
-  // AUTENTICAÇÃO
-  
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -161,145 +82,165 @@ export function Login() {
     <main className="login-page">
       <section className="login-shell">
 
-        {/* PAINEL ESQUERDO */}
+        {/* PAINEL INSTITUCIONAL */}
         <aside className="login-presentation">
-          <div className="presentation-copy">
+          <div className="presentation-top">
+            <span className="presentation-label">
+              TECNOLOGIA & GESTÃO
+            </span>
+            <span className="presentation-line" />
+          </div>
+
+          <div className="presentation-content">
+            <span className="presentation-small-title">
+              TECNOLOGIA QUE TRANSFORMA
+            </span>
+
             <h1>
-              Tecnologia que<br />
-              Protege, segurança que<br />
-              conecta
+              Mais controle.
+              <br />
+              Mais confiança.
+              <br />
+              <span>Melhor gestão.</span>
             </h1>
 
             <p>
-            Soluções inteligentes que fortalecem a proteção
-              <br className="desktop-break" />
-              e levam mais confiança a cada operação.
+              Uma gestão inteligente para conectar
+              processos, organizar informações e
+              facilitar o dia a dia da sua empresa.
             </p>
-
-            <div className="small-rule">
-              <span />
-            </div>
           </div>
 
-          <ManagementIllustration />
+          <div className="presentation-bottom">
+            <span className="gold-dot" />
+            <span>TECNOLOGIA • CONTROLE • CONFIANÇA</span>
+          </div>
+
+          <div className="presentation-decoration" />
         </aside>
 
-        {/* PAINEL DIREITO */}
+        {/* ÁREA DE ACESSO */}
         <section className="login-panel">
+          <div className="login-content">
 
-          {/* LOGO OFICIAL */}
-          <img
-            src="/logo-tecservice.jpeg-removebg-preview.png"
-            alt="TecService - Sistemas e Soluções"
-            className="login-logo"
-          />
-
-          <header className="login-heading">
-            <h2>Bem-vindo de volta!</h2>
-            <p>Faça login na sua conta para continuar</p>
-          </header>
-
-          {/* FORMULÁRIO */}
-          <form className="login-form" onSubmit={handleLogin}>
-            {erro && (
-              <div className="erro-message" role="alert">
-                {erro}
-              </div>
-            )}
-
-            {/* E-MAIL */}
-            <label className="login-input">
-              <MailIcon />
-
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="E-mail"
-                aria-label="E-mail"
-                autoComplete="email"
-                required
+            <div className="login-brand">
+              <img
+                src="/logo-tecservice.jpeg-removebg-preview.png"
+                alt="Logo oficial TecService"
+                className="login-logo"
               />
-            </label>
-
-            {/* SENHA */}
-            <label className="login-input">
-              <LockIcon />
-
-              <input
-                type={mostrarSenha ? "text" : "password"}
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)}
-                placeholder="Senha"
-                aria-label="Senha"
-                autoComplete="current-password"
-                required
-              />
-
-              <button
-                className="toggle-password"
-                type="button"
-                onClick={() => setMostrarSenha((atual) => !atual)}
-                aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
-              >
-                <EyeIcon hidden={!mostrarSenha} />
-              </button>
-            </label>
-
-            {/* RECUPERAÇÃO DE SENHA */}
-            <div className="forgot-row">
-              <button
-                type="button"
-                className="forgot-link"
-                onClick={() =>
-                  setErro(
-                    "Para redefinir sua senha, entre em contato com o administrador do sistema."
-                  )
-                }
-              >
-                Esqueceu sua senha?
-              </button>
             </div>
 
-            {/* ENTRAR */}
-            <button
-              className="btn-login"
-              type="submit"
-              disabled={carregando}
-            >
-              {carregando ? (
-                "Entrando..."
-              ) : (
-                <>
-                  Entrar <span aria-hidden="true">→</span>
-                </>
-              )}
-            </button>
-          </form>
+            <header className="login-heading">
+              <span className="heading-overline">
+                ÁREA ADMINISTRATIVA
+              </span>
 
-                    {/* PRIMEIRO ACESSO (só aparece se o sistema ainda não tem usuários) */}
-          {primeiroAcesso && (
-            <p className="register-link">
-              Primeiro acesso?
+              <h2>Bem-vindo de volta!</h2>
+
+              <p>
+                Acesse sua conta para continuar.
+              </p>
+            </header>
+
+            <form className="login-form" onSubmit={handleLogin}>
+              {erro && (
+                <div className="erro-message" role="alert">
+                  {erro}
+                </div>
+              )}
+
+              <div className="form-field">
+                <label htmlFor="login-email">
+                  E-mail
+                </label>
+
+                <div className="login-input">
+                  <MailIcon />
+
+                  <input
+                    id="login-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Seu e-mail"
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="login-senha">
+                  Senha
+                </label>
+
+                <div className="login-input">
+                  <LockIcon />
+
+                  <input
+                    id="login-senha"
+                    type={mostrarSenha ? "text" : "password"}
+                    value={senha}
+                    onChange={(e) => setSenha(e.target.value)}
+                    placeholder="Sua senha"
+                    autoComplete="current-password"
+                    required
+                  />
+
+                  <button
+                    className="toggle-password"
+                    type="button"
+                    onClick={() =>
+                      setMostrarSenha((atual) => !atual)
+                    }
+                    aria-label={
+                      mostrarSenha
+                        ? "Ocultar senha"
+                        : "Mostrar senha"
+                    }
+                  >
+                    <EyeIcon hidden={!mostrarSenha} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="forgot-row">
+                <button
+                  type="button"
+                  className="forgot-link"
+                  onClick={() =>
+                    setErro(
+                      "Para redefinir sua senha, entre em contato com o administrador do sistema."
+                    )
+                  }
+                >
+                  Esqueceu sua senha?
+                </button>
+              </div>
 
               <button
-                type="button"
-                onClick={() => navigate("/PrimeiroAcesso")}
+                className="btn-login"
+                type="submit"
+                disabled={carregando}
               >
-                Cadastre-se aqui
+                {carregando ? (
+                  "Entrando..."
+                ) : (
+                  <>
+                    Entrar
+                    <span aria-hidden="true">→</span>
+                  </>
+                )}
               </button>
-            </p>
-          )}
-          <p className="register-link">
-            Primeiro acesso?
+            </form>
 
-            <button
-              type="button"
-              onClick={() => navigate("/CadastroCliente")}
-            >
-              Cadastre-se aqui
-            </button>
-          </p>
+            <footer className="login-footer">
+              <span />
+              <p>TecService · Gestão Inteligente</p>
+            </footer>
+
+          </div>
         </section>
       </section>
     </main>

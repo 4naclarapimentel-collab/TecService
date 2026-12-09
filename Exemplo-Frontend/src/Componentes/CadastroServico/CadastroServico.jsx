@@ -1,21 +1,12 @@
-import { authHeaders } from "../../api";
-import React, { useState } from "react";
+import { API_URL, authHeaders, getUsuario } from "../../api";
+import { MENU_PRINCIPAL } from "../../menu";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../home/home.css";
 import "./CadastroServico.css";
 
-const menu = [
-  { titulo: "Visão geral", rota: "/Home", icone: "⌂" },
-  { titulo: "Clientes", rota: "/CadastroCliente", icone: "♙" },
-  { titulo: "Produtos", rota: "/CadastroProduto", icone: "▣" },
-  { titulo: "Vendas", rota: "/CadastroVendas", icone: "↗" },
-  { titulo: "Itens de venda", rota: "/CadastroItem_Venda", icone: "▤" },
-  { titulo: "Serviços", rota: "/CadastroServico", icone: "⚙" },
-  { titulo: "Boletos", rota: "/CadastroBoletos", icone: "▧" },
-  { titulo: "Usuários", rota: "/CadastroAdministrador", icone: "♧" },
-];
-
 function CadastroServico() {
+  const usuario = getUsuario();
   const formularioInicial = {
     descricao: "",
     tipo_servico: "",
@@ -26,18 +17,33 @@ function CadastroServico() {
   };
 
   const [form, setForm] = useState(formularioInicial);
+  const [clientes, setClientes] = useState([]);
+  const [servicos, setServicos] = useState([]);
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
 
+  async function carregarDados() {
+    try {
+      const [resCli, resSer] = await Promise.all([
+        fetch(`${API_URL}/clientes`, { headers: authHeaders() }),
+        fetch(`${API_URL}/servicos`, { headers: authHeaders() }),
+      ]);
+      const [dadosCli, dadosSer] = await Promise.all([resCli.json(), resSer.json()]);
+      if (resCli.ok && Array.isArray(dadosCli)) setClientes(dadosCli);
+      if (resSer.ok && Array.isArray(dadosSer)) setServicos(dadosSer);
+    } catch (error) {
+      setErro(error.message || "Erro ao carregar dados.");
+    }
+  }
+
+  useEffect(() => {
+    carregarDados();
+  }, []);
+
   function handleChange(event) {
     const { name, value } = event.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
+    setForm((prev) => ({ ...prev, [name]: value }));
     setMensagem("");
     setErro("");
   }
@@ -50,13 +56,12 @@ function CadastroServico() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-
     setCarregando(true);
     setMensagem("");
     setErro("");
 
     try {
-      const response = await fetch("http://localhost:3000/servicos", {
+      const response = await fetch(`${API_URL}/servicos`, {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify({
@@ -72,8 +77,9 @@ function CadastroServico() {
         throw new Error(data.error || "Erro ao cadastrar serviço.");
       }
 
-      setMensagem("Serviço cadastrado com sucesso!");
+      setMensagem(`Serviço #${data.id_servico} cadastrado com sucesso!`);
       setForm(formularioInicial);
+      await carregarDados();
     } catch (error) {
       setErro(error.message || "Não foi possível cadastrar o serviço.");
     } finally {
@@ -86,13 +92,16 @@ function CadastroServico() {
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-symbol">T</div>
-          <span>TecService</span>
+          <div>
+            <h2>TecService</h2>
+            <span>GESTÃO INTELIGENTE</span>
+          </div>
         </div>
 
         <span className="menu-label">MENU PRINCIPAL</span>
 
         <nav className="sidebar-menu">
-          {menu.map((item) => (
+          {MENU_PRINCIPAL.map((item) => (
             <Link
               key={item.rota}
               to={item.rota}
@@ -108,10 +117,10 @@ function CadastroServico() {
 
         <div className="sidebar-bottom">
           <div className="sidebar-profile">
-            <div className="profile-avatar">A</div>
+            <div className="profile-avatar">{usuario?.nome?.[0] || "A"}</div>
             <div>
-              <strong>Administrador</strong>
-              <span>Gestor do sistema</span>
+              <strong>{usuario?.nome || "Administrador"}</strong>
+              <span>{usuario?.perfil || "Gestor do sistema"}</span>
             </div>
           </div>
         </div>
@@ -128,7 +137,7 @@ function CadastroServico() {
           <div className="topbar-right">
             <span className="status-dot"></span>
             <span>Sistema online</span>
-            <div className="topbar-avatar">A</div>
+            <div className="topbar-avatar">{usuario?.nome?.[0] || "A"}</div>
           </div>
         </header>
 
@@ -136,19 +145,15 @@ function CadastroServico() {
           <section className="servico-banner">
             <div className="servico-banner-content">
               <span className="servico-eyebrow">GESTÃO DE SERVIÇOS</span>
-              <h1>Novo serviço</h1>
-              <p>
-                Registre e organize os serviços agendados para seus clientes.
-              </p>
+              <h1>Ordens de Serviço</h1>
+              <p>Registre e acompanhe os serviços agendados para seus clientes.</p>
             </div>
-
             <span className="servico-banner-decoration">S</span>
           </section>
 
           <section className="servico-form-card">
             <div className="servico-section-heading">
               <div className="servico-section-icon">⚙</div>
-
               <div>
                 <h2>Informações do serviço</h2>
                 <p>Preencha os dados abaixo para cadastrar um serviço.</p>
@@ -224,34 +229,25 @@ function CadastroServico() {
                 </label>
 
                 <label className="servico-field servico-field-full">
-                  <span>ID do cliente</span>
-                  <input
-                    type="number"
+                  <span>Cliente</span>
+                  <select
                     name="id_cliente"
                     value={form.id_cliente}
                     onChange={handleChange}
-                    placeholder="Informe o código de identificação do cliente"
-                    min="1"
-                    step="1"
                     required
-                  />
-                  <small>
-                    Informe o ID de um cliente já cadastrado no sistema.
-                  </small>
+                  >
+                    <option value="">Selecione um cliente cadastrado</option>
+                    {clientes.map((c) => (
+                      <option key={c.id_cliente} value={c.id_cliente}>
+                        ID #{c.id_cliente} — {c.nome} ({c.documento})
+                      </option>
+                    ))}
+                  </select>
                 </label>
               </div>
 
-              {mensagem && (
-                <div className="servico-message servico-success">
-                  {mensagem}
-                </div>
-              )}
-
-              {erro && (
-                <div className="servico-message servico-error">
-                  {erro}
-                </div>
-              )}
+              {mensagem && <div className="servico-message servico-success">{mensagem}</div>}
+              {erro && <div className="servico-message servico-error">{erro}</div>}
 
               <div className="servico-actions">
                 <button
@@ -272,6 +268,56 @@ function CadastroServico() {
                 </button>
               </div>
             </form>
+          </section>
+
+          <section className="servico-form-card" style={{ marginTop: "24px" }}>
+            <div className="servico-section-heading">
+              <div className="servico-section-icon">▤</div>
+              <div>
+                <h2>Serviços cadastrados ({servicos.length})</h2>
+                <p>Lista de ordens de serviço registradas.</p>
+              </div>
+            </div>
+
+            {servicos.length === 0 ? (
+              <p style={{ textAlign: "center", color: "#898398", padding: "20px" }}>
+                Nenhum serviço cadastrado ainda.
+              </p>
+            ) : (
+              <div style={{ overflowX: "auto" }}>
+                <table className="produto-tabela">
+                  <thead>
+                    <tr>
+                      <th>OS</th>
+                      <th>Tipo</th>
+                      <th>Cliente</th>
+                      <th>Agendamento</th>
+                      <th>Valor</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {servicos.map((s) => (
+                      <tr key={s.id_servico}>
+                        <td><strong>#{s.id_servico}</strong></td>
+                        <td><strong>{s.tipo_servico}</strong></td>
+                        <td>ID #{s.id_cliente} — {s.cliente?.nome}</td>
+                        <td>{new Date(s.data_agendamento).toLocaleString("pt-BR")}</td>
+                        <td>
+                          <strong>
+                            {Number(s.valor).toLocaleString("pt-BR", {
+                              style: "currency",
+                              currency: "BRL",
+                            })}
+                          </strong>
+                        </td>
+                        <td>{s.status}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
 
           <footer className="servico-footer">

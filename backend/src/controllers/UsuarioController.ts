@@ -73,17 +73,9 @@ export class UsuarioController {
     }
   }
 
-  // POST /primeiro-acesso -> cria o PROPRIETARIO, somente se não existir nenhum usuário
+  // POST /primeiro-acesso -> cria um PROPRIETARIO em tela separada de primeiro acesso
   async primeiroAcesso(req: Request, res: Response) {
     try {
-      const total = await prisma.usuario.count();
-
-      if (total > 0) {
-        return res.status(403).json({
-          error: 'O sistema já foi configurado. Peça ao proprietário para criar seu acesso.',
-        });
-      }
-
       const { nome, email, senha, telefone, cpf } = req.body;
 
       if (!nome || !email || !senha || !telefone || !cpf) {
@@ -92,6 +84,16 @@ export class UsuarioController {
 
       if (String(senha).length < 6) {
         return res.status(400).json({ error: 'A senha deve ter pelo menos 6 caracteres.' });
+      }
+
+      const usuarioExistente = await prisma.usuario.findFirst({
+        where: { OR: [{ email }, { cpf }] },
+      });
+
+      if (usuarioExistente) {
+        return res.status(400).json({
+          error: 'Já existe um usuário cadastrado com este e-mail ou CPF.',
+        });
       }
 
       const hashSenha = await bcrypt.hash(senha, 10);
